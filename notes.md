@@ -1,4 +1,4 @@
 # Notes
 
-[[Network representation|rep]]
-[[Cuts|cut]]
+  * [[Network representation|rep]]
+  * [[Cuts|cut]]
