@@ -39,8 +39,7 @@ Graph:
 Nodes: [2, 1, 3, 4, 5, 6]
 Links: ['E1(2, 4)', 'A2(2, 1)', 'A3(1, 3)', 'A4(2, 3)', 'A5(5, 3)', 'E6(2, 4)', 'A7(1, 6)', 'A8(1, 3)']
 ```
-
-https://github.com/bavla/Nets/blob/master/source/graphG.png
+![Picture of network](https://github.com/bavla/Nets/blob/master/source/graphG.png)
 
 ```
 >>> T._info
