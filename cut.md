@@ -1,5 +1,6 @@
 # Cuts
 
+Nov 15, 2018
 ```
 = RESTART: C:\Users\batagelj\work\Python\WoS\SocNet\2018\Time\cite\start.pyw =
 >>> AWi = WAi.transpose()
