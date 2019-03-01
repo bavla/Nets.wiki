@@ -1,5 +1,7 @@
 # Temporal Bibliographic Networks
 
+Code from Appendix to [Temporal Bibliographic Networks](https://github.com/bavla/Nets/blob/master/docs/SNA_time.pdf).
+
 ## Converting Pajek net and clu files into temporal network in netsJSON
 
 To set up an environment for computing our examples we have to put in the directory `gdir` Python files (`Nets.py`, `TQ.py`, `search.py`, `coloring.py`, `IndexMinPQ.py`) from the library **Nets**, and in the subdirectory `cdir` the files  `TQchart.html`, `d3.v3.min.js` and `barData.js`.  The directory `ndir` contains the network data and  the directory `wdir` contains the results.
