@@ -1,17 +1,10 @@
 # Temporal Bibliographic Networks
 
-```
-\subsection{Converting Pajek net and clu files into temporal network in netsJSON}
+## Converting Pajek net and clu files into temporal network in netsJSON
 
-To set up an environment for computing our examples we have to put in the directory \texttt{gdir} Python files (\texttt{Nets.py}, \texttt{TQ.py}, \texttt{search.py}, \texttt{coloring.py}, \texttt{IndexMinPQ.py}) from the library Nets, and in the subdirectory \texttt{cdir} the files  \texttt{TQchart.html}, \texttt{d3.v3.min.js} and \texttt{barData.js}.  The directory \texttt{ndir} contains the network data and  the directory \texttt{wdir} contains the results.
-% gdir = 'c:/users/batagelj/work/python/graph/Nets'
-% wdir = 'c:/users/batagelj/work/python/graph/Nets/peere'
-% ndir = 'c:/users/batagelj/work/python/WoS/peere2'
-% cdir = 'c:/users/batagelj/work/python/graph/chart'
-{
-\footnotesize
-\renewcommand{\baselinestretch}{0.8}
-\begin{verbatim}
+To set up an environment for computing our examples we have to put in the directory `gdir` Python files (`Nets.py`, `TQ.py`, `search.py`, `coloring.py`, `IndexMinPQ.py`) from the library **Nets**, and in the subdirectory `cdir` the files  `TQchart.html`, `d3.v3.min.js` and `barData.js`.  The directory `ndir` contains the network data and  the directory `wdir` contains the results.
+
+```
 gdir = 'c:/path/Nets'
 wdir = 'c:/path/Test/peere'
 ndir = 'c:/path/WoS/peere2'
@@ -35,17 +28,13 @@ t4 = datetime.datetime.now()
 print("\nconverted to instantaneous TN: ",t4.ctime(),"\ntime used: ", t4-t3)
 ia = WAi.Index()
 ic = Citei.Index()
-\end{verbatim}
-}
-\normalsize
+```
 
 
-\subsection{Productivities of authors}
 
-{
-\footnotesize
-\renewcommand{\baselinestretch}{0.8}
-\begin{verbatim}
+## Productivities of authors
+
+```
 >>> tit = 'BORNMANN_L';  b = ia[tit]
 >>> pr = WAi.TQnetInSum(b)
 >>> pr
@@ -65,16 +54,11 @@ ic = Citei.Index()
 [(2006, 2007, 1.3333333333333333), (2007, 2008, 1.6666666666666665),...
 >>> TQmax = 7; Tmin = 1995; Tmax = 2016; w = 600; h = 150
 >>> N.TQshow(fpr,cdir,TQmax,Tmin,Tmax,w,h,tit,fill='red')
-\end{verbatim}
-}
-\normalsize
+```
 
-\subsection{Citations between works}
+## Citations between works
 
-{
-\footnotesize
-\renewcommand{\baselinestretch}{0.8}
-\begin{verbatim}
+```
 >>> tit = 'PETERS_D(1982)5:187'; c = ic[tit]
 >>> ci = Citei.TQnetInSum(c)
 >>> ci
@@ -87,16 +71,11 @@ ic = Citei.Index()
 [(2005, 2006, 0), (2006, 2007, 3), (2007, 2008, 4), (2008, 2009, 7), ...
 >>> TQmax = 25; Tmin = 2000; Tmax = 2017; w = 600; h = 250
 >>> N.TQshow(ci,cdir,TQmax,Tmin,Tmax,w,h,tit,fill='blue')
-\end{verbatim}
-}
-\normalsize
+```
 
-\subsection{Temporal coauthorship network}
+## Temporal coauthorship network
 
-{
-\footnotesize
-\renewcommand{\baselinestretch}{0.8}
-\begin{verbatim}
+```
 >>> Co = WAi.TQtwo2oneCols()
 >>> Co.saveNetsJSON('CoIns.json',indent=2)
 >>> Co.delLoops()
@@ -109,16 +88,11 @@ ic = Citei.Index()
 >>> N.TQshow(ra,cdir,TQmax,Tmin,Tmax,w,h,tit,fill='red')
 >>> TQ.total(bd), TQ.total(ra)
 (42, 17)
-\end{verbatim}
-}
-\normalsize
+```
 
-\subsection{Citations between journals}
+## Citations between journals
 
-{
-\footnotesize
-\renewcommand{\baselinestretch}{0.8}
-\begin{verbatim}
+```
 >>> jrn = ndir+"/WJd.net"
 >>> WJc = N.twoMode2netJSON(clu,jrn,'WJcum.json',instant=False)
 >>> WJi = N.twoMode2netJSON(clu,jrn,'WJins.json',instant=True)
@@ -146,8 +120,4 @@ ic = Citei.Index()
 >>> tit = '*others* - '+T[2][3]
 >>> TQmax = 280; Tmin = 1975; Tmax = 2017; w = 600; h = 200
 >>> N.TQshow(jci,cdir,TQmax,Tmin,Tmax,w,h,tit,fill='red')
-\end{verbatim}
-}
-\normalsize
-
 ```
