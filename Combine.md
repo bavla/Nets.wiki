@@ -1,0 +1,40 @@
+# Combine
+
+Moscow, May 13, 2019
+
+Problem: combine two Twitter relations
+
+```
+gdir = "c:/users/batagelj/work/python/graph/Nets"
+wdir = "C:/Users/batagelj/work/R/pajek/twitter"
+ddir = "C:/Users/batagelj/work/R/pajek/twitter"
+cdir = "C:/Users/batagelj/work/Python/WoS/SocNet/2018/Time/work/chart"
+import sys, os, re, datetime, json
+sys.path = [gdir]+sys.path; os.chdir(wdir)
+from TQ import *
+from Nets import Network as N
+C = N.loadPajek(ddir+'/comment.net')
+R = N.loadPajek(ddir+'/react.net')
+nC = len(C._nodes); mC = len(C._links)
+nR = len(R._nodes); mR = len(R._links)
+Rlist = { R._nodes[i][3]['lab'] : ( i, 0) for i in range(1,nR+1) }
+for i in range(1,nC+1):
+    name = C._nodes[i][3]['lab']
+    if name in Rlist:
+        (a,b) = Rlist[name]
+        Rlist[name] = (a,i)
+    else: Rlist[name] = (len(Rlist)+1,i)   # !!! ??? 
+nL = len(Rlist)
+I = [0]*(nC+1)
+for (a,b) in Rlist.values():
+    if b>0: I[b] = a
+
+net = open("commentA.net","w",encoding='utf-8')
+s = net.write('*vertices '+str(nL)+'\n')
+for i,v in enumerate(Rlist): s = net.write(str(i+1)+' "'+v+'"\n')
+s = net.write("*arcs\n")
+for e in C._links:
+    u = C._links[e][0]; v = C._links[e][1]; w = C._links[e][4]['w']
+    s = net.write(str(I[u])+" "+str(I[v])+" "+str(w)+"\n")
+net.close()
+```
