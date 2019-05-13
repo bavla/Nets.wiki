@@ -38,7 +38,7 @@ for e in C._links:
     s = net.write(str(I[u])+" "+str(I[v])+" "+str(w)+"\n")
 net.close()
 ```
-I manually combined the file commentA.net with react.net into combined.net
+I manually combined the file `commentA.net` with `react.net` into `combined.net`
 
 ```
 % Twitter combined
@@ -58,3 +58,5 @@ I manually combined the file commentA.net with react.net into combined.net
 ...
 946 20 1
 ```
+
+**TO DO:** Do this with a program.
