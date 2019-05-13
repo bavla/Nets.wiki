@@ -38,3 +38,23 @@ for e in C._links:
     s = net.write(str(I[u])+" "+str(I[v])+" "+str(w)+"\n")
 net.close()
 ```
+I manually combined the file commentA.net with react.net into combined.net
+
+```
+% Twitter combined
+*vertices 1566
+1 "Ignat Bogdan"
+2 "Дмитрий Фролов"
+...
+1566 "Tatiana Platonova"
+*arcs :1 "comment"
+2 2 83
+2 17 2
+...
+1566 20 1
+*arcs :2 "react"
+1 2 1
+3 2 1
+...
+946 20 1
+```
