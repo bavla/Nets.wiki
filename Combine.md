@@ -1,5 +1,7 @@
 # Combine
 
+Combining two Pajek network files into a combined multirelational network file.
+
 ## First solution with some text editing
 Moscow, May 13, 2019
 
@@ -65,6 +67,16 @@ Moscow, May 15, 2019
 
 I converted the first solution into a function on the file `combine.py`
 ```
+# combining two Pajek files first and second into a combined
+# multirelational network on the file combined
+# by Vladimir Batagelj, Moscow, May 15, 2019
+# https://github.com/bavla/Nets/wiki/Combine
+
+import sys, datetime 
+gdir = "c:/users/batagelj/work/python/graph/Nets"
+sys.path = [gdir]+sys.path
+from Nets import Network as N
+
 def combine(ddir,first,second,combined):
     C = N.loadPajek(ddir+'/'+first)
     R = N.loadPajek(ddir+'/'+second)
