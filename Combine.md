@@ -108,7 +108,7 @@ def combine(ddir,first,second,combined):
         s = net.write(str(u)+" "+str(v)+" "+str(w)+"\n")
     net.close()
 ```
-that can be used with a short program on `test.py`
+that can be used with a short program on `testComb.py`
 ```
 wdir = "C:/Users/batagelj/work/R/pajek/twitter"
 ddir = "C:/Users/batagelj/work/R/pajek/twitter"
