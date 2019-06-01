@@ -37,12 +37,25 @@ Some notes:
 >>> A = N.loadNetsJSON("act2.json")
 >>> names = [ A._nodes[e][3]['lab'] for e in A._nodes ]
 >>> names[1:10]
-['Дмитрий Фролов', 'Любовь Бронзино', 'Yulia Kormushina', 'Alexandra Timokhovich', 'Natalie Basova', 'Nastya Indrikova', 'Mila Novichenkova', 'Вероника Бизюкова', 'Olga  Olisova']
+['Дмитрий Фролов', 'Любовь Бронзино', 'Yulia Kormushina', 'Alexandra Timokhovich', 
+'Natalie Basova', 'Nastya Indrikova', 'Mila Novichenkova', 'Вероника Бизюкова', 
+'Olga  Olisova']
 ```
   * the  _info  of a network needs some manual editing
 ```
 >>> A._info
-{'simple': False, 'mode': 1, 'multirel': False, 'temporal': True, 'Network': 'act2', 'title': 'Aryuna act2', 'meta': [{'date': 'Sat Jun  1 12:06:41 2019', 'title': 'saved from Graph to netsJSON'}], 'legends': {'Tlabs': {'1': '1'}}, 'required': {'nodes': ['id', 'mode', 'lab'], 'links': ['n1', 'n2', 'type']}, 'directed': True, 'trace': [], 'time': (1, 87)}
+{'simple': False, 
+ 'mode': 1, 
+ 'directed': True, 
+ 'multirel': False, 
+ 'temporal': True, 
+ 'Network': 'act2', 
+ 'title': 'Aryuna act2', 
+ 'meta': [{'date': 'Sat Jun  1 12:06:41 2019', 'title': 'saved from Graph to netsJSON'}], 
+ 'legends': {'Tlabs': {'1': '1'}}, 
+ 'required': {'nodes': ['id', 'mode', 'lab'], 'links': ['n1', 'n2', 'type']}, 
+ 'trace': [], 
+ 'time': (1, 87)}
 ```
 
 
