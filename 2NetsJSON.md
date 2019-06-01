@@ -70,10 +70,12 @@ import sys, os, re, datetime, json
 sys.path = [gdir]+sys.path; os.chdir(wdir)
 from TQ import *
 from Nets import Network as N
+
 Au = N.loadNetsJSON("author.json")
 namesAu = [ Au._nodes[e][3]['lab'] for e in Au._nodes ]
 C = N.loadNetsJSON("author.json")
 namesC = [ C._nodes[e][3]['lab'] for e in C._nodes ]
 A = N.loadNetsJSON("act2.json")
+namesA = [ A._nodes[e][3]['lab'] for e in A._nodes ]
 ```
 
