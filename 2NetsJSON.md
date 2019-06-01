@@ -1,5 +1,6 @@
 # Converting to NetsJSON
 
+[[https://github.com/bavla/Nets/tree/master/data/twitter|twitterNet.zip]], [[https://github.com/bavla/Nets/tree/master/data/twitter|twitterJSON.zip]]
 ## Conversion
 To convert Pajek's temporal network files into NetsJSON format I used the following code
 ```
