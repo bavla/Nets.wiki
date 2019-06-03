@@ -82,6 +82,27 @@ namesA = [ A._nodes[e][3]['lab'] for e in A._nodes ]
 ```
 >>> PA = N.loadNetsJSON("PA.json")
 >>> PA._info
-{'simple': False, 'mode': 2, 'multirel': False, 'temporal': True, 'Network': 'PA', 'title': 'Twitter posts and authors', 'meta': [{'date': '2019', 'title': 'data collected', 'author': 'Aryuna Radnaeva', 'email': 'aryuna.radnaeva.95@gmail.com'}, {'date': 'Sat Jun  1 14:32:59 2019', 'title': 'saved from Nets to netsJSON'}], 'legends': {'Tlabs': {'9': 'Oct-11', '10': 'Nov-11', '11': 'Dec-11', '12': 'Jan-12', '13': 'Feb-12', '14': 'Mar-12', '15': 'Apr-12', '16': 'May-12', '17': 'Jun-12', '18': 'Jul-12', '19': 'Aug-12', '20': 'Sep-12', '21': 'Oct-12', '22': 'Nov-12', '23': 'Dec-12', '24': 'Jan-13', '25': 'Feb-13', '26': 'Mar-13', '27': 'Apr-13', '28': 'May-13', '29': 'Jun-13', '30': 'Jul-13', '31': 'Aug-13', '32': 'Sep-13', '33': 'Oct-13', '34': 'Nov-13', '35': 'Dec-13', '36': 'Jan-14', '37': 'Feb-14', '38': 'Mar-14', '39': 'Apr-14', '40': 'May-14', '41': 'Jun-14', '42': 'Jul-14', '43': 'Aug-14', '44': 'Sep-14', '45': 'Oct-14', '46': 'Nov-14', '47': 'Dec-14', '48': 'Jan-15', '49': 'Feb-15', '50': 'Mar-15', '51': 'Apr-15', '52': 'May-15', '53': 'Jun-15', '54': 'Jul-15', '55': 'Aug-15', '56': 'Sep-15', '57': 'Oct-15', '58': 'Nov-15', '59': 'Dec-15', '60': 'Jan-16', '61': 'Feb-16', '62': 'Mar-16', '63': 'Apr-16', '64': 'May-16', '65': 'Jun-16', '66': 'Jul-16', '67': 'Aug-16', '68': 'Sep-16', '69': 'Oct-16', '70': 'Nov-16', '71': 'Dec-16', '72': 'Jan-17', '73': 'Feb-17', '74': 'Mar-17', '75': 'Apr-17', '76': 'May-17', '77': 'Jun-17', '78': 'Jul-17', '79': 'Aug-17', '80': 'Sep-17', '81': 'Oct-17', '82': 'Nov-17', '83': 'Dec-17', '84': 'Jan-18', '85': 'Feb-18', '86': 'Mar-18', '87': 'Apr-18'}}, 'required': {'nodes': ['id', 'mode', 'lab'], 'links': ['n1', 'n2', 'type']}, 'dim': [34305, 818], 'directed': True, 'trace': [], 'time': (9, 87)}
+{'simple': False, 'mode': 2, 'multirel': False, 'temporal': True, 'Network': 'PA', 
+ 'title': 'Twitter posts and authors', 
+ 'meta': [{'date': '2019', 'title': 'data collected', 'author': 'Aryuna Radnaeva', 
+   'email': 'aryuna.radnaeva.95@gmail.com'},
+  {'date': 'Sat Jun  1 14:32:59 2019', 'title': 'saved from Nets to netsJSON'}], 
+ 'legends': {'Tlabs': {
+    '9': 'Oct-11', '10': 'Nov-11', '11': 'Dec-11', 
+   '12': 'Jan-12', '13': 'Feb-12', '14': 'Mar-12', '15': 'Apr-12', '16': 'May-12', '17': 'Jun-12',
+   '18': 'Jul-12', '19': 'Aug-12', '20': 'Sep-12', '21': 'Oct-12', '22': 'Nov-12', '23': 'Dec-12', 
+   '24': 'Jan-13', '25': 'Feb-13', '26': 'Mar-13', '27': 'Apr-13', '28': 'May-13', '29': 'Jun-13',
+   '30': 'Jul-13', '31': 'Aug-13', '32': 'Sep-13', '33': 'Oct-13', '34': 'Nov-13', '35': 'Dec-13', 
+   '36': 'Jan-14', '37': 'Feb-14', '38': 'Mar-14', '39': 'Apr-14', '40': 'May-14', '41': 'Jun-14', 
+   '42': 'Jul-14', '43': 'Aug-14', '44': 'Sep-14', '45': 'Oct-14', '46': 'Nov-14', '47': 'Dec-14', 
+   '48': 'Jan-15', '49': 'Feb-15', '50': 'Mar-15', '51': 'Apr-15', '52': 'May-15', '53': 'Jun-15', 
+   '54': 'Jul-15', '55': 'Aug-15', '56': 'Sep-15', '57': 'Oct-15', '58': 'Nov-15', '59': 'Dec-15',
+   '60': 'Jan-16', '61': 'Feb-16', '62': 'Mar-16', '63': 'Apr-16', '64': 'May-16', '65': 'Jun-16',
+   '66': 'Jul-16', '67': 'Aug-16', '68': 'Sep-16', '69': 'Oct-16', '70': 'Nov-16', '71': 'Dec-16', 
+   '72': 'Jan-17', '73': 'Feb-17', '74': 'Mar-17', '75': 'Apr-17', '76': 'May-17', '77': 'Jun-17', 
+   '78': 'Jul-17', '79': 'Aug-17', '80': 'Sep-17', '81': 'Oct-17', '82': 'Nov-17', '83': 'Dec-17', 
+   '84': 'Jan-18', '85': 'Feb-18', '86': 'Mar-18', '87': 'Apr-18'}}, 
+ 'required': {'nodes': ['id', 'mode', 'lab'], 'links': ['n1', 'n2', 'type']}, 
+ 'dim': [34305, 818], 'directed': True, 'trace': [], 'time': (9, 87)}
 >>> 
 ```
