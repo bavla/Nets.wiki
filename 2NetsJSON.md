@@ -35,7 +35,7 @@ Some notes:
   * there is still some bug in `loadPajek` in determining Tmax and meta information; I inserted them manually
   * there were problems (Cyrillic strings) with the option  `ensure_ascii=False`  in  `json.dump`  in  `saveNetsJSON`. It works well with the option  `ensure_ascii=True`. In NetsJSON files the unicode characters are encoded in ASCII. The function  `loadNetsJSON` decodes them correctly.
 ```
->>> A = N.loadNetsJSON("act2.json")
+>>> A = N.loadNetsJSON("AA.json")
 >>> names = [ A._nodes[e][3]['lab'] for e in A._nodes ]
 >>> names[1:10]
 ['Дмитрий Фролов', 'Любовь Бронзино', 'Yulia Kormushina', 'Alexandra Timokhovich', 
@@ -50,13 +50,13 @@ Some notes:
  'directed': True, 
  'multirel': False, 
  'temporal': True, 
- 'Network': 'act2', 
- 'title': 'Aryuna act2', 
+ 'Network': 'AA', 
+ 'title': 'Twitter reactors and authors (gives a Like)', 
  'meta': [{'date': 'Sat Jun  1 12:06:41 2019', 'title': 'saved from Graph to netsJSON'}], 
  'legends': {'Tlabs': {'1': '1'}}, 
  'required': {'nodes': ['id', 'mode', 'lab'], 'links': ['n1', 'n2', 'type']}, 
  'trace': [], 
- 'time': (1, 87)}
+ 'time': (9, 87)}
 ```
 
 
