@@ -13,23 +13,23 @@ sys.path = [gdir]+sys.path; os.chdir(wdir)
 from TQ import *
 from Nets import Network as N
 C = N.loadPajek(ddir+'/act2.net')
-C._info['time']['Tmax'] = 87
-C._info['Network'] = "act2"
-C._info['title'] = "Aryuna act2"
+C._info['time']['Tmin'] = 9; C._info['time']['Tmax'] = 87
+C._info['Network'] = "AA"
+C._info['title'] = "Twitter reactors and authors (gives a Like)"
 C._info['meta'] = []
-C.saveNetsJSON(file="act2.json",indent=2)
+C.saveNetsJSON(file="AA.json",indent=2)
 C = N.loadPajek(ddir+'/author.net')
-C._info['time']['Tmax'] = 87
-C._info['Network'] = "author"
-C._info['title'] = "Aryuna author"
+C._info['time']['Tmin'] = 9; C._info['time']['Tmax'] = 87
+C._info['Network'] = "PA"
+C._info['title'] = "Twitter posts and authors"
 C._info['meta'] = []
-C.saveNetsJSON(file="author.json",indent=2)
+C.saveNetsJSON(file="PA.json",indent=2)
 C = N.loadPajek(ddir+'/com.net')
-C._info['time']['Tmax'] = 87
-C._info['Network'] = "com"
-C._info['title'] = "Aryuna com"
+C._info['time']['Tmin'] = 9; C._info['time']['Tmax'] = 87
+C._info['Network'] = "PC"
+C._info['title'] = "Twitter posts and comments"
 C._info['meta'] = []
-C.saveNetsJSON(file="com.json",indent=2)
+C.saveNetsJSON(file="PC.json",indent=2)
 ```
 Some notes:
   * there is still some bug in `loadPajek` in determining Tmax and meta information; I inserted them manually
@@ -71,12 +71,12 @@ sys.path = [gdir]+sys.path; os.chdir(wdir)
 from TQ import *
 from Nets import Network as N
 
-Au = N.loadNetsJSON("author.json")
-namesAu = [ Au._nodes[e][3]['lab'] for e in Au._nodes ]
-C = N.loadNetsJSON("author.json")
-namesC = [ C._nodes[e][3]['lab'] for e in C._nodes ]
-A = N.loadNetsJSON("act2.json")
-namesA = [ A._nodes[e][3]['lab'] for e in A._nodes ]
+PA = N.loadNetsJSON("PA.json")
+namesPA = [ PA._nodes[e][3]['lab'] for e in PA._nodes ]
+PC = N.loadNetsJSON("PC.json")
+namesPC = [ PC._nodes[e][3]['lab'] for e in PC._nodes ]
+AA = N.loadNetsJSON("AA.json")
+namesAA = [ AA._nodes[e][3]['lab'] for e in AA._nodes ]
 ```
 
 ```
