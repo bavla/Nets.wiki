@@ -57,6 +57,6 @@ The function **byYear** is an auxiliary function that transforms a TQ into a vec
 > coHist(TQs[[4]],TQs[[3]],1990,2018,lab=DV,cex.lab=1.5,ylab=10,PDF="DuVa.pdf")
 ```
 
-[[examples|https://github.com/bavla/SocNet/wiki/CombHist]]
+[[Additional info|https://github.com/bavla/SocNet/wiki/CombHist]]
 
 
