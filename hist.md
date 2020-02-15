@@ -4,32 +4,31 @@
 **col="blue",cex.axis=0.7,cex.names=0.7,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
 
 **biHist(H,first,last,lab=NULL,PDF=FALSE,w=6,h=4.2,ylim=NULL,**\\
-**col=c("steelblue","khaki2"),cex.axis=0.7,cex.names=0.7,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
+**col=c("steelblue","khaki2"),cex.axis=0.7,cex.names=0.7,xpd=FALSE,**\\
+**xlab=0,ylab=NULL,cex.lab=0.8,...)**
 
 **coHist(H1,H2,first,last,lab=NULL,PDF=FALSE,w=6,h=4.2,ylim=NULL,**\\
-**col=c("purple4","royalblue1","tomato1"),cex.axis=0.7,cex.names=0.7,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
+**col=c("purple4","royalblue1","tomato1"),cex.axis=0.7,cex.names=0.7,xpd=FALSE,**\\
+**xlab=0,ylab=NULL,cex.lab=0.8,...)**
 
-Functions siHist, biHist, and coHist draw temporal quantities (TQs) in the by year time scale as histograms on the screen or to a PDF file. A temporal quantity is given in parameter H in the format list(author_name,array[intervals,c(f,s,v)]). Parameters first and last set the range of years first:last to be displayed.
+Functions **siHist**, **biHist**, and **coHist** draw temporal quantities (TQs) in the by year time scale as histograms on the screen or to a PDF file. A temporal quantity is given in parameter **H** in the format list(author_name,array[intervals,c(f,s,v)]). Parameters **first** and **last** set the range of years first:last to be displayed.
 
-  * siHist - displays a single TQ 
+  * **siHist** - displays a single instantaneous TQ if  **instant=TRUE**, otherwise it displays its cumulative version.
+  * **biHist** - displays a single instantaneous TQ and its cumulative version as a background.
+  * **coHist** - displays a pair of overlapping TQs.
+
+Common parameters:
+
+  * **lab** - author's name; if NULL the name from H is used.
+  * **xlab**, **ylab** - position of the label; default: left upper corner.
+  * **cex.lab** - size of the label.
+  * **PDF** - **PDF=FALSE** - display on the screen; **PDF=TRUE** - save to PDF file author_name.PDF; **PDF=**name - save to the file name.PDF.
 
 **byYear(TQ,i,ymin,ymax)**
 
+The function **byYear** is an auxiliary function that transforms a TQ into a vector of values of TQ for the years in the interval ymin:ymax.
 
 ```
-byYear <- function(TQ,i,ymin,ymax){
-  n <- ymax-ymin+1; value <- rep(0,n); k <- 1; m <- nrow(TQ) 
-  year <- ymin; TQ <- rbind(TQ,c(ymax+1,0,0))
-  while(i<=m){
-    while((year<TQ[i,1])&(year<=ymax)){
-      value[k] <- 0; k <- k+1; year <- year+1}
-    while((year<TQ[i,2])&(year<=ymax)){
-      value[k] <- TQ[i,3]; k <- k+1; year <- year+1}
-    if(year>ymax) break
-    i <- i+1
-  }
-  return(value)
-}
 ```
 
 ```
