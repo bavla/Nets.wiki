@@ -1,16 +1,20 @@
 # Temporal quantities as histograms
 
-**siHist(H,first,last,instant=TRUE,lab=NULL,PDF=FALSE,w=6,h=4.2,col="blue",cex.axis=0.7,cex.names=0.7,ylim=NULL,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
+**siHist(H,first,last,instant=TRUE,lab=NULL,PDF=FALSE,w=6,h=4.2,ylim=NULL,**\\
+**col="blue",cex.axis=0.7,cex.names=0.7,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
 
-**biHist(H,first,last,lab=NULL,PDF=FALSE,w=6,h=4.2,ylim=NULL,col=c("steelblue","khaki2"),cex.axis=0.7,cex.names=0.7,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
+**biHist(H,first,last,lab=NULL,PDF=FALSE,w=6,h=4.2,ylim=NULL,**\\
+**col=c("steelblue","khaki2"),cex.axis=0.7,cex.names=0.7,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
 
-**coHist(H1,H2,first,last,lab=NULL,PDF=FALSE,w=6,h=4.2,ylim=NULL,col=c("purple4","royalblue1","tomato1"),cex.axis=0.7,cex.names=0.7,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
+**coHist(H1,H2,first,last,lab=NULL,PDF=FALSE,w=6,h=4.2,ylim=NULL,**\\
+**col=c("purple4","royalblue1","tomato1"),cex.axis=0.7,cex.names=0.7,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
 
 Functions siHist, biHist, and coHist draw temporal quantities (TQs) in the by year time scale as histograms on the screen or to a PDF file. A temporal quantity is given in parameter H in the format list(author_name,array[intervals,c(f,s,v)]). Parameters first and last set the range of years first:last to be displayed.
 
   * siHist - displays a single TQ 
 
 **byYear(TQ,i,ymin,ymax)**
+
 
 ```
 byYear <- function(TQ,i,ymin,ymax){
