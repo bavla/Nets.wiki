@@ -33,6 +33,8 @@ Common parameters:
   * **cex.names** - size of year labels.
   * **xpd** - should bars be allowed to go outside region?
 
+If the parameter **lab** contains problematic characters (such as \n or : ) set the parameter **PDF** explicitly.
+
 **byYear(TQ,i,ymin,ymax)**
 
 The function **byYear** is an auxiliary function that transforms a TQ into a vector of values of TQ for the years in the interval ymin:ymax.
@@ -52,6 +54,7 @@ The function **byYear** is an auxiliary function that transforms a TQ into a vec
 > for(i in 1:4) siHist(TQs[[i]],1990,2018,lab=N[i],cex.lab=1.2,PDF=TRUE)
 > DV <- paste(N[4],"\n",N[3],sep="")
 > coHist(TQs[[4]],TQs[[3]],1990,2018,lab=DV,cex.lab=1.5,ylab=10)
+> coHist(TQs[[4]],TQs[[3]],1990,2018,lab=DV,cex.lab=1.5,ylab=10,PDF="DuVa.pdf")
 ```
 
 [[examples|https://github.com/bavla/SocNet/wiki/CombHist]]
