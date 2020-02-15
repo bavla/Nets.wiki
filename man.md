@@ -1,2 +1,3 @@
 # Nets manual
 
+  * (Histograms)[hist]
