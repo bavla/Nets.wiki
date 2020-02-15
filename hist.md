@@ -13,11 +13,11 @@
 
 Functions **siHist**, **biHist**, and **coHist** draw temporal quantities (TQs) in the by year time scale as histograms on the screen or to a PDF file. A temporal quantity is given in parameter **H** in the format list(author_name,array[intervals,c(f,s,v)]). Parameters **first** and **last** set the range of years first:last to be displayed.
 
-  * **siHist** - displays a single instantaneous TQ if  **instant=TRUE**, otherwise it displays its cumulative version.
+  * **siHist** - displays a single instantaneous TQ if  **instant=TRUE**, otherwise it displays its cumulative version.\
 [[https://github.com/bavla/SocNet/raw/master/pics/siDunbar.png]]
-  * **biHist** - displays a single instantaneous TQ and its cumulative version as a background.
+  * **biHist** - displays a single instantaneous TQ and its cumulative version as a background.\
 [[https://github.com/bavla/SocNet/raw/master/pics/biValente.png]]
-  * **coHist** - displays a pair of overlapping TQs.
+  * **coHist** - displays a pair of overlapping TQs.\
 [[https://github.com/bavla/SocNet/raw/master/pics/coDunVal.png]]
 
 Common parameters:
