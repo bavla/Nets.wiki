@@ -34,7 +34,17 @@ Common parameters:
 
 The function **byYear** is an auxiliary function that transforms a TQ into a vector of values of TQ for the years in the interval ymin:ymax.
 
+## Examples
 ```
+> wdir <- "C:/Users/batagelj/test/socnet/test/"
+> setwd(wdir)
+> library(jsonlite)
+> JSON <- "https://raw.githubusercontent.com/bavla/Nets/master/data/time/TQs.json"
+> TQs <- fromJSON(JSON,flatten=TRUE)
+> source("https://raw.githubusercontent.com/bavla/Nets/master/source/hist.R")
+> 
+> siHist(TQs[[4]],1990,2018,ylim=c(0,14))
+
 ```
 
 ```
