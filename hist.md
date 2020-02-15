@@ -14,8 +14,11 @@
 Functions **siHist**, **biHist**, and **coHist** draw temporal quantities (TQs) in the by year time scale as histograms on the screen or to a PDF file. A temporal quantity is given in parameter **H** in the format list(author_name,array[intervals,c(f,s,v)]). Parameters **first** and **last** set the range of years first:last to be displayed.
 
   * **siHist** - displays a single instantaneous TQ if  **instant=TRUE**, otherwise it displays its cumulative version.
+[[https://github.com/bavla/SocNet/raw/master/pics/siDunbar.png]]
   * **biHist** - displays a single instantaneous TQ and its cumulative version as a background.
+[[https://github.com/bavla/SocNet/raw/master/pics/biValente.png]]
   * **coHist** - displays a pair of overlapping TQs.
+[[https://github.com/bavla/SocNet/raw/master/pics/coDunVal.png]]
 
 Common parameters:
 
@@ -44,16 +47,13 @@ The function **byYear** is an auxiliary function that transforms a TQ into a vec
 > source("https://raw.githubusercontent.com/bavla/Nets/master/source/hist.R")
 > 
 > siHist(TQs[[4]],1990,2018,ylim=c(0,14))
-
+> biHist(TQs[[3]],1990,2018,lab="Tom Valente",cex.lab=1.2,ylim=c(0,100))
+> N <- c("Mark Newman","Carl Latkin","Thomas Valente","Robin Dunbar")
+> for(i in 1:4) siHist(TQs[[i]],1990,2018,lab=N[i],cex.lab=1.2,PDF=TRUE)
+> DV <- paste(N[4],"\n",N[3],sep="")
+> coHist(TQs[[4]],TQs[[3]],1990,2018,lab=DV,cex.lab=1.5,ylab=10)
 ```
 
-```
+[[examples|https://github.com/bavla/SocNet/wiki/CombHist]]
 
-```
 
-```
-
-```
-
-```
-```
