@@ -1,3 +1,3 @@
 # Nets manual
 
-  * (Histograms)[hist]
+  * [[hist|Histograms]]
