@@ -1,149 +1,46 @@
 # TQ - temporal quantities
 
+
+
+
+
+## constants 
+
 ```
-
-Skip to content
-
-    Why GitHub?
-                          
-
-
-                    
-Enterprise
-Explore
-                      
-
-                    
-Marketplace
-Pricing
-                       
-
-
-                        
-
-Sign in
-Sign up
-bavla /
-Nets
-
-1
-0
-
-    0
-
-Code
-Issues 0
-Pull requests 0
-Actions
-Projects 0
-Wiki
-Security
-Insights
-Join GitHub today
-
-GitHub is home to over 40 million developers working together to host and review code, manage projects, and build software together.
-Nets/source/TQ.py
-@bavla bavla Add files via upload 5fe14ed on May 3, 2019
-1081 lines (989 sloc) 35.8 KB
-'''
-Created on October 29, 2015 / March 30, 2015 / August 15, 2014 / March 10, 2014
-Updated on November 11, 2018
-Apr 29 2019: added changeTime
-@author: Vladimir Batagelj, Selena Praprotnik
-'''
-# operations with temporal quantities (tau = 0)
-
-from copy import deepcopy
-import pickle, random, operator, re, datetime, json
-from math import sqrt
-
-class TQ(object):
-
-   class TQerror(RuntimeError): pass
-
-   ''' constants '''
    inf = float("inf")
    sAdd = operator.add
    sMul = operator.mul
    sZero = 0; sOne = 1; sN = []; sE = [(1,inf,1)]
    rPF = 2
+```
+## operations with temporal quantities
 
-   ''' operations '''
-   @staticmethod
-   def pitagora(a,b): return(sqrt(a*a+b*b))
+static methods
 
-   @staticmethod
-   def Minkowski():
-      if TQ.rPF==TQ.inf: return(max)
-      if TQ.rPF==1: return(operator.add)
-      if TQ.rPF==2: return(TQ.pitagora)
-      else: return(lambda a,b: (a**TQ.rPF+b**TQ.rPF)**(1/TQ.rPF))
+Minkowski()  rPF
 
-   @staticmethod
-   def geoAdd(a,b):
-      (av,ac) = a; (bv,bc) = b
-      return((min(av,bv), ac if av<bv else ac+bc if av==bv else bc))
+geoAdd(a,b) and geoMul(a,b) from
 
-   @staticmethod
-   def geoMul(a,b):
-      (av,ac) = a; (bv,bc) = b
-      return((av+bv,ac*bc))
+## temporal semirings
 
-   ''' temporal semirings '''
-   @staticmethod
-   def combinatorial():
-      TQ.sAdd  = operator.add;    TQ.sMul = operator.mul
-      TQ.sZero = 0;               TQ.sOne = 1
-      TQ.sN    = [];              TQ.sE   = [(1,TQ.inf,1)]
-      TQ.semiring = TQ.combinatorial
+combinatorial()
 
-   @staticmethod
-   def path():
-      TQ.sAdd  = min;             TQ.sMul = operator.add
-      TQ.sZero = TQ.inf;          TQ.sOne = 0
-      TQ.sN    = [];              TQ.sE   = [(1,TQ.inf,0)]
-      TQ.semiring = TQ.path
+path()
 
-   @staticmethod
-   def maxmin():
-      TQ.sAdd  = max;             TQ.sMul = min
-      TQ.sZero = -TQ.inf;         TQ.sOne = TQ.inf
-      TQ.sN    = [];              TQ.sE   = [(1,TQ.inf,TQ.inf)]
-      TQ.semiring = TQ.maxmin
+maxmin()
 
-   @staticmethod
-   def reach():
-      TQ.sAdd  = operator.or_;    TQ.sMul = operator.and_
-      TQ.sZero = 0;               TQ.sOne = 1
-      TQ.sN    = [];              TQ.sE   = [(1,TQ.inf,1)]
-      TQ.semiring = TQ.reach
+reach()
 
-   @staticmethod
-   def PFsemi():
-      TQ.sAdd  = min;             TQ.sMul = TQ.Minkowski()
-      TQ.sZero = TQ.inf;          TQ.sOne = 0
-      TQ.sN    = [];              TQ.sE   = [(1,TQ.inf,0)]
-      TQ.semiring = TQ.PFsemi
+PFsemi()
 
-   @staticmethod
-   def geodetic():
-      TQ.sAdd  = TQ.geoAdd;       TQ.sMul = TQ.geoMul
-      TQ.sZero = (TQ.inf,0);      TQ.sOne = (0,1)
-      TQ.sN    = [];              TQ.sE   = [(1,TQ.inf,TQ.sOne)]
-      TQ.semiring = TQ.geodetic
+geodetic()
 
-   semiring = combinatorial
+semiring = combinatorial
 
-   @staticmethod
-   def report():
-      print("\nsemiring = ",TQ.semiring.__name__)
-      print("add   = ",TQ.sAdd.__name__)
-      print("mult  = ",TQ.sMul.__name__)
-      print("sZero = ",TQ.sZero)
-      print("sOne  = ",TQ.sOne)
-      print("sN    = ",TQ.sN)
-      print("sE    = ",TQ.sE)
-      print("rPF   = ",TQ.rPF,"\n")
+report()
+
+```
+
 
    ''' return the next triplet in a temporal quantity or a sentry value (inf,inf,0) '''
    @staticmethod
