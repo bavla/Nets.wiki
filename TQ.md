@@ -1,5 +1,15 @@
 # TQ - temporal quantities
 
+[1] Vladimir Batagelj (1994) Semirings for social networks analysis, The Journal of Mathematical Sociology, 19:1, 53-68, DOI: 10.1080/0022250X.1994.9990135
+https://www.tandfonline.com/doi/abs/10.1080/0022250X.1994.9990135
+
+[2] Vladimir Batagelj, Selena Praprotnik (2016) An algebraic approach to temporal network analysis based on temporal quantities, Journal: Social Network Analysis and Mining, Issue 1/2016 
+https://www.springerprofessional.de/en/an-algebraic-approach-to-temporal-network-analysis-based-on-temp/10193554
+
+[3] Cerinšek M., Batagelj V. (2017) Semirings and Matrix Analysis of Networks. In: Alhajj R., Rokne J. (eds) Encyclopedia of Social Network Analysis and Mining. Springer, New York, NY
+https://link.springer.com/referenceworkentry/10.1007%2F978-1-4614-7163-9_152-1
+
+
 
 
 
