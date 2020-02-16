@@ -6,7 +6,10 @@ https://www.tandfonline.com/doi/abs/10.1080/0022250X.1994.9990135
 [2] Vladimir Batagelj, Selena Praprotnik (2016) An algebraic approach to temporal network analysis based on temporal quantities, Journal: Social Network Analysis and Mining, Issue 1/2016 
 https://www.springerprofessional.de/en/an-algebraic-approach-to-temporal-network-analysis-based-on-temp/10193554
 
-[3] Cerinšek M., Batagelj V. (2017) Semirings and Matrix Analysis of Networks. In: Alhajj R., Rokne J. (eds) Encyclopedia of Social Network Analysis and Mining. Springer, New York, NY
+[3] Selena Praprotnik, Vladimir Batagelj (2015). Spectral centrality measures in temporal networks. ARS MATHEMATICA CONTEMPORANEA, 11(1), 11-33. doi:https://doi.org/10.26493/1855-3974.810.5de
+https://amc-journal.eu/index.php/amc/article/view/810
+
+[4] Cerinšek M., Batagelj V. (2017) Semirings and Matrix Analysis of Networks. In: Alhajj R., Rokne J. (eds) Encyclopedia of Social Network Analysis and Mining. Springer, New York, NY
 https://link.springer.com/referenceworkentry/10.1007%2F978-1-4614-7163-9_152-1
 
 
@@ -745,244 +748,22 @@ report()
          bw[v] = TQ.prod(b,fac)
       old()
       return(bw)
+```
+## saving and loading operations '''
+   
+VecSave(a,file="test.vet") - saves the vector a to the file file
 
-   ''' saving and loading operations '''
-   @staticmethod
-   def VecSave(a,file="test.vet"):
-      nr = len(a)
-      with open(file, "w") as vet:
-         vet.write("*nodes "+str(nr)+"\n")
-         for i in range(nr):
-            vet.write(str(a[i])+'\n')
-         vet.close()
+Ianus2Mat(tenFile) - reads a network from the file tenFile in the TEN format into a TQ matrix
 
-   @staticmethod
-   def Ianus2Mat(tenFile):
-      net = open(tenFile,'r',encoding='utf-8')
-#      net = open(tenFile,encoding='utf-8-sig','r')
-      line = net.readline()
-      if not line: raise TQ.TQerror("readTen: empty file")
-      if line[0:6]!="%Ianus": raise TQ.TQerror("readTen: not an Ianus file")
-      control = ""; k = 1; typ = ['simple', 'directed']
-      while True:
-         line = net.readline()
-         if not line: break
-         k = k+1
-         if line[0]=='*':
-            control = line[1:4].upper()
-            if control=="NET":
-               L = re.split(':',line.strip(),1)
-               tit = L[1]
-               if tit[0]=='"': tit = tit[1:-1]
-            elif control=="TYP":
-               L = re.split(':',line.strip(),1)
-               typ = eval(L[1])
-            elif control=="NOD":
-               L = re.split('\s+',line.strip())
-               nc = eval(L[1])
-               names = ["v"+str(i+1) for i in range(nc)]
-               Tnode = [[(tMin,tMax,1)]]*nc
-               twoMode = len(L)>2
-               if twoMode:
-                  nr = eval(L[2]); nc = nc-nr
-               else:
-                  nr = nc
-            elif control=="TIM":
-               L = re.split('\s+',line.strip())
-               tMin = eval(L[1]); tMax = eval(L[2])
-               Tlabs = []
-            elif control=="MET":
-               meta =""
-            elif control=="ARC":
-               W = [[ [] for i in range(nc)] for j in range(nr)]
-            elif control=="EDG":
-               W = [[ [] for i in range(nc)] for j in range(nr)]
-            else: raise TQ.TQerror("readTen: unsupported keyword: "+control)
-         else:
-            if control=="NOD":
-               L = re.split('\s+',line.strip(),1)
-               i = eval(L[0]); bf = L[1]
-               if bf[0]=='"':
-                  j = bf.find('"',1); name = bf[1:j]
-                  bf = bf[j+1:].lstrip()
-               else:
-                  L = re.split('\s+',bf,1)
-                  name = L[0]; bf = L[1]
-               names[i-1] = name
-               if len(bf)>0:
-                  Tnode[i-1] = eval(bf)
-            if control=="ARC":
-               L = re.split('\s+',line.strip(),2)
-               u = eval(L[0])-1; v = eval(L[1])-1; w = eval(L[2])
-               if twoMode:
-                  W[u][v-nr] = TQ.sum(W[u][v-nr],w)
-               else:
-                  W[u][v] = TQ.sum(W[u][v],w)
-            if control=="EDG":
-               L = re.split('\s+',line.strip(),2)
-               u = eval(L[0])-1; v = eval(L[1])-1; w = eval(L[2])
-               if twoMode:
-                  W[u][v-nr] = TQ.sum(W[u][v-nr],w)
-               else:
-                  W[u][v] = TQ.sum(W[u][v],w)
-            elif control=="TIM":
-               L = re.split('\s+',line.strip())
-               i = eval(L[0]); lab = L[1]
-               if lab[0]=='"': lab = lab[1:-1]
-               Tlabs += [ (i, lab) ]
-            elif control=="MET":
-               meta += line
-      net.close()
-      if twoMode:
-         if not('twomode' in typ): typ += ['twomode']
-         if 'onemode' in typ: typ.remove('onemode')
-      else:
-         if 'twomode' in typ: typ.remove('twomode')
-         if not('onemode' in typ): typ += ['onemode']
-      dim = (nr,nc,tMin,tMax)
-      rez = {}
-      rez['dim'] = dim
-      rez['met'] = meta
-      rez['typ'] = typ
-      rez['nam'] = names
-      rez['mat'] = W
-      rez['tit'] = tit
-      rez['tin'] = Tnode
-      rez['til'] = Tlabs
-      return(rez)
+ MatSave(N,file="test.ten") - saves the TQ matrix N on the file file in the TEN format
 
-   @staticmethod
-   def MatSave(N,file="test.ten"):
-      K = N.keys()
-      if not('dim' in K): raise TQ.TQerror("MatSave: missing DIM")
-      if not('mat' in K): raise TQ.TQerror("MatSave: missing MAT")
-      (nr, nc, minT, maxT) = N['dim']; M = N['mat']
-      with open(file, "w",encoding='utf-8') as net:
-         net.write("%Ianus\n*metadata\n")
-         if 'met' in K: net.write(N['met'])
-         net.write("\nre\ndt "+datetime.datetime.now().ctime()+
-            "\nti saved from Ianus\ner\n")
-         tit = "no title"
-         if 'tit' in K: tit = N['tit']
-         net.write('*network:"'+tit+'"\n')
-         typ = ["simple", "onemode", "directed"]
-         if 'typ' in K: typ = N['typ']
-         net.write('*type:'+str(typ)+'\n')
-         twoMode = (nr != nc) or ('twomode' in typ)
-         net.write('*timescale '+str(minT)+' '+str(maxT)+'\n')
-         if 'til' in K:
-            for (i,l) in N['til']:
-               net.write(str(i)+' "'+l+'"\n')
-         names = None; times = None
-         if 'nam' in K: names = N['nam']
-         if 'tin' in K: times = N['tin']
-         if twoMode:
-            net.write("*nodes "+str(nr+nc)+" "+str(nr)+"\n")
-            if names != None:
-               for i in range(nr+nc):
-                  if times==None:
-                     net.write(str(i+1)+' "'+names[i]+'"\n')
-                  else:
-                     net.write(str(i+1)+' "'+names[i]+'" '+str(times[i])+'\n')
-            net.write("*arcs\n")
-            for i in range(nr):
-               for j in range(nc):
-                  if len(M[i][j])>0:
-                     net.write(str(i+1)+' '+str(nr+j+1)+' '+str(M[i][j])+'\n')
-         else:
-            net.write("*nodes "+str(nr)+"\n")
-            if names != None:
-               for i in range(nr):
-                  if times==None:
-                     net.write(str(i+1)+' "'+names[i]+'"\n')
-                  else:
-                     net.write(str(i+1)+' "'+names[i]+'" '+str(times[i])+'\n')
-            net.write("*arcs\n")
-            for i in range(nr):
-               for j in range(nc):
-                  if len(M[i][j])>0:
-                     net.write(str(i+1)+' '+str(j+1)+' '+str(M[i][j])+'\n')
-         # raise TQ.TQerror("MatSave: not implemented yet")
-         net.close()
 
-   @staticmethod
-   def Ianus2netJSON(N,fileJSON="test.json",indent=None):
-      K = N.keys()
-      if not('dim' in K): raise TQ.TQerror("Ianus2netJSON: missing DIM")
-      if not('mat' in K): raise TQ.TQerror("Ianus2netJSON: missing MAT")
-      (nr, nc, minT, maxT) = N['dim']; M = N['mat']; org = 1
-      info = {}; types = N.get('typ',[])
-      info['network'] = N.get('tit',"test");
-      info['org'] = org; info['temporal'] = True
-      info['simple'] = 'simple' in types
-      info['directed'] = 'directed' in types
-      info['multirel'] = 'multirel' in types
-      info['mode'] = 1 if nr==nc else 2
-      info['meta'] = [ N.get('met',{}) ]
-      info['meta'].append({"date": datetime.datetime.now().ctime(),\
-         "title": "saved from Ianus to netJSON" })
-      info['nNodes'] = nr; time = { "Tmin": minT, "Tmax": maxT }
-#      if 'til' in K: Tlabs = { str(k): v for k,v in N['til'] }
-#      else:
-      Tlabs = { str(y):str(y) for y in range(minT,maxT+1)}
-      time['Tlabs'] = Tlabs
-      if nr==nc:
-         nodes = []; names = N.get('nam', ['v'+str(v+org) for v in range(nr)])
-         nodeAct = N.get('tin', [[(minT, maxT+1, 1)] for v in range(nr)])
-         for v in range(nr):
-            Node = { 'id': v+1, 'lab': names[v], 'tq': nodeAct[v] }
-            nodes.append(Node)
-         links = []; ltype = "arc"
-         for u in range(nr):
-            for v in range(nc):
-               if M[u][v]!=[]:
-                  Link = {"type": ltype, "n1": u+1, "n2": v+1, # "rel": link[3]
-                     "tq": M[u][v] }
-                  links.append(Link)
-      else:
-#         raise TQ.TQerror("Ianus2netJSON: two-mode not implemented yet")
-         n = nr+nc; info['nNodes'] = n; info['dim'] = [nr, nc]
-         nodes = []; names = N.get('nam', ['v'+str(v+org) for v in range(n)])
-         nodeAct = N.get('tin', [[(minT, maxT+1, 1)] for v in range(n)])
-         for v in range(nr):
-            Node = { 'id': v+1, 'lab': names[v], 'mode':1, 'tq': nodeAct[v] }
-            nodes.append(Node)
-         for v in range(nr,n):
-            Node = { 'id': v+1, 'lab': names[v], 'mode':2, 'tq': nodeAct[v] }
-            nodes.append(Node)
-         links = []; ltype = "arc"
-         for u in range(nr):
-            for v in range(nc):
-               if M[u][v]!=[]:
-                  Link = {"type": ltype, "n1": u+1, "n2": nr+v+1, # "rel": link[3]
-                     "tq": M[u][v] }
-                  links.append(Link)
-      info['nArcs'] = len(links); info['nEdges'] = 0; info['time'] = time
-      net = {"netJSON": "basic", "info": info, "nodes": nodes, "links": links}
-#      js = open(info['network']+'.json','w')
-      js = open(fileJSON,'w')
-      json.dump(net, js, ensure_ascii=False, indent=indent)
-      js.close()
+Ianus2netJSON(N,fileJSON="test.json",indent=None) - saves the TQ matrix N on the file fileJSON in the basic NetsJSON format
 
-   @staticmethod
-   def Mat2Pajek(M,file="test.net",names=None,labels=False):
-      nr = len(M); nc = len(M[0])
-      with open(file, "w") as net:
-         if nr == nc: # one-mode
-            net.write("*vertices "+str(nr)+"\n")
-            if names != None:
-               for i in range(nr):
-                  net.write(str(i+1)+' "'+names[i]+'"\n')
-            net.write("*arcs\n")
-            for i in range(nr):
-               for j in range(nc):
-                  if len(M[i][j])>0:
-                     net.write(str(i+1)+' '+str(j+1))
-                     if labels: net.write(' 1 l "'+str(M[i][j])+'"\n')
-                     else: net.write('\n')
-         else: raise TQ.TQerror("Mat2Pajek: not implemented yet")
-         net.close()
+Mat2Pajek(M,file="test.net",names=None,labels=False) - saves the TQ matrix M on the file file in Pajek format with TQs as link labels. Implemented only for one mode networks.
 
+
+```
    ''' additional unasigned operations '''
    @staticmethod
    def project(a,ind):
@@ -1031,20 +812,6 @@ report()
             C[v][u] = C[u][v]
       old()
       return(C)
-
-    © 2020 GitHub, Inc.
-    Terms
-    Privacy
-    Security
-    Status
-    Help
-
-    Contact GitHub
-    Pricing
-    API
-    Training
-    Blog
-    About
 
 
 ```
