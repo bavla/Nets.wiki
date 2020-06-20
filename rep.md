@@ -93,5 +93,5 @@ Links: ['E1(1, 12)', 'E2(1, 2)', 'E3(1, 3)', 'E4(2, 3)', 'E5(2, 4)',
 >>> G.saveNetsJSON("BiCoTest1.json",indent=1)
 >>> G.savePajek("BiCoTest1.net")
 ```
-![Picture of network](https://github.com/bavla/Nets/blob/master/source/graphG.png)
+![Picture of the network BiCoTest1](https://github.com/bavla/Nets/blob/master/source/pics/BiCoTest1.png)
 
