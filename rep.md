@@ -83,7 +83,7 @@ Links: ['E1(2, 4)', 'A2(2, 1)', 'A3(1, 3)', 'A4(2, 3)', 'A5(5, 3)', 'E6(2, 4)', 
 >>> G._info['nEdges'] = 14
 >>> G._info['nArcs'] = 0
 >>> G._info['meta'] = [ { 'URL':
-  "https://www.wikitechy.com/technology/python-algorithm-biconnected-components/"}]
+  "https://www.geeksforgeeks.org/biconnected-components/" }]
 >>> G
 Nets:
 Nodes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
