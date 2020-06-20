@@ -60,4 +60,35 @@ Links: ['E1(2, 4)', 'A2(2, 1)', 'A3(1, 3)', 'A4(2, 3)', 'A5(5, 3)', 'E6(2, 4)', 
  7: [1, 6, True, None, {'w': 8}], 8: [1, 3, True, None, {'w': 5}]}
 >>> 
 ˙˙˙
+## Graph for testing biconnected components algorithm
 
+˙˙˙
+>>> wdir = "C:/Users/batagelj/work/Python/graph/Nets/paths"
+>>> gdir = 'c:/users/batagelj/work/python/graph/Nets'
+>>> import sys, os, re, datetime, json
+>>> sys.path = [gdir]+sys.path; os.chdir(wdir)
+>>> from TQ import *
+>>> from Nets import Network as N
+
+>>> G = N()
+>>> for i in range(1,13): G.addNode(i)
+>>> G.addEdge(12,1); G.addEdge(1,2); G.addEdge(1,3); G.addEdge(2,3)
+>>> G.addEdge(2,4); G.addEdge(3,4); G.addEdge(1,5); G.addEdge(12,6)
+>>> G.addEdge(5,6); G.addEdge(5,7); G.addEdge(5,8); G.addEdge(7,8)
+>>> G.addEdge(8,9); G.addEdge(10,11)
+>>> G._info['simple'] = True
+>>> G._info['directed'] = False
+>>> G._info['nNodes'] = 12
+>>> G._info['nEdges'] = 14
+>>> G._info['nArcs'] = 0
+>>> G._info['meta'] = [ { 'URL':
+  "https://www.wikitechy.com/technology/python-algorithm-biconnected-components/"}]
+>>> G
+Nets:
+Nodes: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+Links: ['E1(1, 12)', 'E2(1, 2)', 'E3(1, 3)', 'E4(2, 3)', 'E5(2, 4)',
+        'E6(3, 4)', 'E7(1, 5)', 'E8(6, 12)', 'E9(5, 6)', 'E10(5, 7)',
+        'E11(5, 8)', 'E12(7, 8)', 'E13(8, 9)', 'E14(10, 11)'] 
+>>> G.saveNetsJSON("BiCoTest1.json",indent=1)
+>>> G.savePajek("BiCoTest1.net")
+˙˙˙
