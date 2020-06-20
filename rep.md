@@ -60,6 +60,7 @@ Links: ['E1(2, 4)', 'A2(2, 1)', 'A3(1, 3)', 'A4(2, 3)', 'A5(5, 3)', 'E6(2, 4)', 
  7: [1, 6, True, None, {'w': 8}], 8: [1, 3, True, None, {'w': 5}]}
 >>> 
 ˙˙˙
+
 ## Graph for testing biconnected components algorithm
 
 ˙˙˙
@@ -92,3 +93,5 @@ Links: ['E1(1, 12)', 'E2(1, 2)', 'E3(1, 3)', 'E4(2, 3)', 'E5(2, 4)',
 >>> G.saveNetsJSON("BiCoTest1.json",indent=1)
 >>> G.savePajek("BiCoTest1.net")
 ˙˙˙
+![Picture of network](https://github.com/bavla/Nets/blob/master/source/graphG.png)
+
