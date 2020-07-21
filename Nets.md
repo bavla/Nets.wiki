@@ -222,6 +222,40 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
     def savePajekVec(self,key,file):  save property key as Pajek's vector
 
+## Algorithms
+
+   # adapted from Rodion Efremov's
+   # Breadth-first search: traditional and bidirectional in Python
+   # https://codereview.stackexchange.com/questions/111208/breadth-first-search-traditional-and-bidirectional-in-python
+   # by Vladimir Batagelj, June 12, 2020
+
+    def traceback_path(target, parents):    single source
+
+    def bi_traceback_path(touch_node, parents_a, parents_b):  two sources
+
+    def BFSpair(self, source, target):   single source BFS
+
+    def biBFSpair(self, source, target):  two sources BFS
+
+   # Python program to find biconnected components in a given undirected graph
+   # using algorithm by John Hopcroft and Robert Tarjan.
+   # https://www.geeksforgeeks.org/biconnected-components/
+   # Complexity : O(V+E)
+   # adapted for Nets by Vladimir Batagelj, June 21, 2020
+
+   # A recursive function that finds disconnected components using DFS traversal
+   # u - The vertex to be visited next
+   # disc[] - Stores discovery times of visited vertices
+   # low[] - Earliest visited vertex (the vertex with minimum discovery time) that can be reached from subtree rooted with current vertex
+   # st - Stack to store visited edges'''
+    def BCCUtil(self, u, key):  utility BCC
+ 
+    #The function to do DFS traversal. It uses recursive BCCUtil()
+    def BCC(self,key='BiCo'):  biconnected components partition weight 'BiCo'
+    
+    # shortest cycle weights
+    def shortCyWeight(self,key='scy'):  shortest cycle weights 'scy' - biconnected components + triankles + shortest cycles for remaining edges
+
 
 ## Static methods
 
@@ -322,157 +356,7 @@ class Network(Search,Coloring):
            h[d] += 1
         return h
 
-# adapted from Rodion Efremov's
-# Breadth-first search: traditional and bidirectional in Python
-# https://codereview.stackexchange.com/questions/111208/breadth-first-search-traditional-and-bidirectional-in-python
-# by Vladimir Batagelj, June 12, 2020
 
-    def traceback_path(target, parents):
-        path = []; current = target
-        while current:
-            path.append(current)
-            current = parents[current]
-        return list(reversed(path))
-    def bi_traceback_path(touch_node, parents_a, parents_b):
-        path = []; current = touch_node
-        while current:
-            path.append(current)
-            current = parents_a[current]
-        path = list(reversed(path))
-        current = parents_b[touch_node]
-        while current:
-            path.append(current)
-            current = parents_b[current]
-        return path
-    def BFSpair(self, source, target):
-        queue = deque([source])
-        parents = {source: None}
-        while len(queue) > 0:
-            current = queue.popleft()
-            if current is target:
-                return Network.traceback_path(target, parents)
-            for child in self.outNeighbors(current):
-                if child not in parents.keys():
-                    parents[child] = current
-                    queue.append(child)
-        return []
-    def biBFSpair(self, source, target):
-        queue_a = deque([source]); queue_b = deque([target])
-        parents_a = {source: None}; parents_b = {target: None}
-        distance_a = {source: 0}; distance_b = {target: 0}
-        best_cost = Network.INFTY; touch_node = None
-        while len(queue_a) > 0 and len(queue_b) > 0:
-            dist_a = distance_a[queue_a[0]]
-            dist_b = distance_b[queue_b[0]]
-            if touch_node and best_cost < dist_a + dist_b:
-                return Network.bi_traceback_path(touch_node, parents_a, parents_b)
-            # Trivial load balancing
-            if dist_a < dist_b:
-                current = queue_a.popleft()
-                if current in distance_b.keys() and best_cost > dist_a + dist_b:
-                    best_cost = dist_a + dist_b
-                    touch_node = current
-                for child in self.outNeighbors(current):
-                    if child not in distance_a.keys():
-                        distance_a[child] = distance_a[current] + 1
-                        parents_a[child] = current
-                        queue_a.append(child)
-            else:
-                current = queue_b.popleft()
-                if current in distance_a.keys() and best_cost > dist_a + dist_b:
-                    best_cost = dist_a + dist_b
-                    touch_node = current
-                for parent in self.inNeighbors(current):
-                    if parent not in distance_b.keys():
-                        distance_b[parent] = distance_b[current] + 1
-                        parents_b[parent] = current
-                        queue_b.append(parent)
-        return []
-
-# Python program to find biconnected components in a given undirected graph
-# using algorithm by John Hopcroft and Robert Tarjan.
-# https://www.geeksforgeeks.org/biconnected-components/
-# Complexity : O(V+E)
-# adapted for Nets by Vladimir Batagelj, June 21, 2020
-
-# A recursive function that finds biconnected
-# components using DFS traversal
-# u - The vertex to be visited next
-# disc[] - Stores discovery times of visited vertices
-# low[] - Earliest visited vertex (the vertex with minimum
-# discovery time) that can be reached from subtree
-# rooted with current vertex
-# st - Stack to store visited edges'''
-    def BCCUtil(self, u, key): 
-        global parent, low, disc, st, Time, count 
-        children =0;
-        Time += 1; disc[u] = Time; low[u] = Time 
-        for v in self.edgeNeighbors(u):
-            if disc[v] == -1 :
-                parent[v] = u; children += 1
-                e = (min(u,v),max(u,v)); st.append(e) 
-                self.BCCUtil(v,key)
-                low[u] = min(low[u], low[v]) 
-                if (disc[u] == 1 and children > 1) or \
-                   (disc[u] > 1 and low[v] >= disc[u]):
-                    count +=1; w = -1
-                    while w != e:
-                        w = st.pop() # ; print(w,)
-                        self.setLink(self.indEdge(w),key,count)
-                    # print("")
-            elif v != parent[u]:
-                low[u] = min(low[u],disc[v])
-                if disc[v] < disc[u]: st.append((min(u,v),max(u,v)))
- 
-#The function to do DFS traversal. It uses recursive BCCUtil()
-    def BCC(self,key='BiCo'):
-        global parent, low, disc, st, Time, count
-        n = len(self._nodes); Time = 0; count = 0 
-        disc = [-1] * (n+1); low = [-1] * (n+1)
-        parent = [-1] * (n+1); st = []
-        for i in self.nodes():
-            if disc[i] == -1: self.BCCUtil(i,key) 
-            if st:
-                count +=1 
-                while st:
-                    w = st.pop()  # ; print(w,)
-                    self.setLink(self.indEdge(w),key,count)
-                # print("")
-        self._info[key] = count
-# shortest cycle weights
-    def shortCyWeight(self,key='scy'):
-    # biconnected components decomposition
-        n = len(self._nodes); infinity = float('inf')
-        self.BCC()
-        count = self.getInfo('BiCo')
-        for e in self._links: self.setLink(e,key,infinity)
-        BiCo = [ self.getLink(e,'BiCo') for e in self.links()]
-        size = [0] * (count+1)
-        for c in BiCo: size[c] += 1
-        for e in self.links():
-            if size[self.getLink(e,'BiCo')] == 1: self.setLink(e,key,n+1)
-    # triangles
-        for e in self._links:
-            if self.getLink(e,key) == infinity:
-                u = self._links[e][0]; v = self._links[e][1]
-                if len(self._nodes[u][0]) > len(self._nodes[v][0]): u,v = v,u
-                found = False
-                for t in self._nodes[u][0]:
-                    if t in self._nodes[v][0]:
-                        found = True
-                        self.setLink(self.indEdge((u,t)),key,3)
-                        self.setLink(self.indEdge((v,t)),key,3)
-                    if found: self.setLink(self.indEdge((u,v)),key,3)
-    # shortest cycles for remaining edges
-        L = self._links.keys()
-        for e in L:
-            c = self.getLink(e,key)
-            if c==infinity or (3 < c and c < (n+1)):
-                u,v,d,r,w = self.link(e)
-                self.delLink(e)
-                S = self.biBFSpair(u,v)
-                w[key] = n+1 if len(S) == 0 else len(S)
-                self.addEdge(u,v,w)
 
 # if __name__ == '__main__':
 
