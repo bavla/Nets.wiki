@@ -224,6 +224,33 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
 ## Algorithms
 
+
+
+    def seqColoring(self,key='col'):  sequential coloring in node property key
+
+    def acyImportance(self,alpha,key='aImp'):  acyclic importance
+    #   CDG, Paris, 21.10.2012
+        for v in self.nodes():
+            self.setNode(v,'outD',self.outDegree(v))
+        for v in self.topologicalOrder():
+            s = 1
+            for u in self.inNeighbors(v):
+                s = s + alpha*self.getNode(u,key)/self.getNode(u,'outD')
+            self.setNode(v,key,s)
+
+    def acyProbFlow(self,key='aPflow'):  acyclic probability flow
+    #   Jena-Frankfurt, 5.7.2013   ~ acyImportance; alpha=1, standardized wo feed-back
+
+    # Transitive skeleton Piran, 26.12.2013
+    def existsPath(self,K,u,h):  utility for Transitive skeleton
+
+    def tSkelet(self):   Transitive skeleton
+
+    def cSkelet(self):  Transitive skeleton count in node property 'depth'; return depth distribution
+        print('Transitive skeleton count')
+        self.depth(); hMax = 0
+        for i in range(len(self)): hMax = max(hMax,self.getNode(i+1,'depth'))
+
     # adapted from Rodion Efremov's Breadth-first search: traditional and bidirectional in Python
     # https://codereview.stackexchange.com/questions/111208/breadth-first-search-traditional-and-bidirectional-in-python
     # by Vladimir Batagelj, June 12, 2020
@@ -274,85 +301,6 @@ class Network(Search,Coloring):
         'Salmon', 'SeaGreen']
     INFTY = float('inf')
     
-
-    def seqColoring(self,key='col'):
-        fresh = 0; pal = set(range(1,20))
-        for v in self.nodes(): self.setNode(v,key,fresh)
-        p=list(self._nodes.keys()); shuffle(p)
-        used = set()
-        for v in p:
-            free = used - \
-                {self.getNode(u,key) for u in self.neighbors(v)}
-            if len(free)==0:
-                col = pal.pop()
-                if len(pal) == 0: pal.add(col+1)
-                free.add(col); used.add(col)
-            self.setNode(v,key,free.pop())
-        return len(used)
-
-    def acyImportance(self,alpha,key='aImp'):
-#   CDG, Paris, 21.10.2012
-        for v in self.nodes():
-            self.setNode(v,'outD',self.outDegree(v))
-        for v in self.topologicalOrder():
-            s = 1
-            for u in self.inNeighbors(v):
-                s = s + alpha*self.getNode(u,key)/self.getNode(u,'outD')
-            self.setNode(v,key,s)
-
-    def acyProbFlow(self,key='aPflow'):
-#   Jena-Frankfurt, 5.7.2013
-#   ~ acyImportance; alpha=1, standardized wo feed-back
-        nInit = 0
-        for v in self.nodes():
-            self.setNode(v,'outD',self.outDegree(v))
-            if self.inDegree(v)==0: nInit += 1
-        for v in self.topologicalOrder():
-            s = 0
-            for u in self.inNeighbors(v):
-                s = s + self.getNode(u,key)/self.getNode(u,'outD')
-            if s==0: s = 1/nInit
-            self.setNode(v,key,s)
-
-# Transitive skeleton
-# Piran, 26.12.2013
-    def existsPath(self,K,u,h):
-        F = set()
-        for t in K:
-            N = self.outArcNeighbors(t)
-            if u in N: return True
-            F = F | set({z for z in N if h[z-1] < h[u-1]})
-        if len(F)==0: return False
-        return self.existsPath(F,u,h)
-
-    def tSkelet(self):
-        print('Transitive skeleton')
-        self.depth(); h = [0]*len(self)
-        for i in range(len(self)): h[i] = self.getNode(i+1,'depth')
-        p = [v+1 for (v,h) in sorted(list(enumerate(h)), key=lambda q: q[1])]
-        p.reverse(); S = deepcopy(self)
-        for v in p:
-            for u in S.outArcNeighbors(v):
-                if (h[u-1]-h[v-1])==1:
-                    # print("accept",v,u)
-                    continue
-                T = set(S.outArcNeighbors(v)) - {u}
-                K = {t for t in T if h[t-1]<h[u-1]}
-                if len(K)==0: continue
-                if S.existsPath(K,u,h):
-                    S.delArc(v,u) #; print('delete',v,u)
-        return S
-
-    def cSkelet(self):
-        print('Transitive skeleton count')
-        self.depth(); hMax = 0
-        for i in range(len(self)): hMax = max(hMax,self.getNode(i+1,'depth'))
-        print('max depth = ',hMax)
-        h = [0]*(hMax+1)
-        for (u,v,k) in self.links():
-           d = self.getNode(v,'depth') - self.getNode(u,'depth')
-           h[d] += 1
-        return h
 
 
 
