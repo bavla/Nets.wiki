@@ -124,264 +124,45 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
 ## TQ
 
-    def TQnormal(self,key='tq'):
-        N = deepcopy(self)
-        N._info['network'] = 'Norm('+self._info['network']+')'
-        N._info['title'] = 'NORM('+self._info['title']+')'
-        for u in N.nodesMode(1):
-            qu = TQ.TQ.invert(N.TQnetOutDeg(u),vZero=1)
-            for p in N.outStar(u):
-                N._links[p][4][key] = TQ.TQ.prod(qu,N._links[p][4][key])
-        return N
-    def TQnodeCut(self,cut,key='act'):
-        T = Network(); T._info = copy(self._info)
-        for v in self._nodes.keys():
-            tq = self._nodes[v][3][key]; tex = TQ.TQ.extract(cut,tq)
-            vt = TQ.TQ.prod(tex,TQ.TQ.setConst(TQ.TQ.cutGE(TQ.TQ.sum(tex,TQ.TQ.prodConst(cut,-1)),0),1))
-            if vt != []:
-                T.addNode(v); T._nodes[v][3] = self._nodes[v][3]
-                self._nodes[v][3][key] = vt
-        for p in self._links.keys():
-            u,v,directed,r,w = self._links[p]
-            if (u in T._nodes) and (v in T._nodes):
-                if directed: T.addArc(u,v,w,r)
-                else: T.addEdge(u,v,w,r)
-        return T
-    def TQlinkCut(self,cut,key='tq'):
-        T = Network(); T._info = copy(self._info)
-        for p in self._links.keys():
-            u,v,directed,r,w = self._links[p]
-            tq = w[key]; tex = TQ.TQ.extract(cut,tq)
-            vt = TQ.TQ.prod(tex,TQ.TQ.setConst(TQ.TQ.cutGE(TQ.TQ.sum(tex,TQ.TQ.prodConst(cut,-1)),0),1))
-            if vt != []:
-                if not(u in T._nodes): T.addNode(u)
-                if not(v in T._nodes): T.addNode(v)
-                w[key] = vt
-                if directed: T.addArc(u,v,w,r)
-                else: T.addEdge(u,v,w,r)
-        return T
-    def TQtopLoops(self,key='tq',thresh=0):
-        def takeThird(elem): return elem[2]
-        JJ = list(self.nodes())
-        JJL = [[j,self._nodes[j][3]['lab'],self._links[(j,j)][4].get(key,[])
-                if (j,j) in self._links.keys() else [] ] for j in JJ]
-        L = [[a,b,TQ.TQ.total(c),c] for a,b,c in JJL if TQ.TQ.total(c) >= thresh]
-        L.sort(key=takeThird,reverse=True)
-        return(L)
-    def TQtopLinks(self,key='tq',thresh=0):
-        def takeFifth(elem): return elem[4]
-        JJ = list(self.links())
-        JJE = [[u,v,self._nodes[u][3]['lab'],self._nodes[v][3]['lab'],
-                self._links[(u,v)][4].get(key,[])] for u,v in JJ]
-        T = [[u,v,ul,vl,TQ.TQ.total(c),c] for u,v,ul,vl,c in JJE
-              if TQ.TQ.total(c) >= thresh]
-        T.sort(key=takeFifth,reverse=True)
-        return(T)
-    def TQtwo2oneRows(self,lType='edge',key='tq'):
-        nr,nc = self._info['dim']
-        C = Network(); C._info['mode'] = 1; C._info['nNodes'] = nr
-        C._info['temporal'] = True; C._info['simple'] = True
-        C._info['network'] = 'ProR('+self._info['network']+')'
-        C._info['title'] = 'PROR('+self._info['title']+')'
-        C._info['time'] = self._info['time']
-        if 'legends' in self._info: C._info['legends']['Tlabs'] = \
-            self._info['legends']['Tlabs']
-        C._info['meta'] = self._info['meta']
-        C._info['required'] = self._info['required']
-        C._info['multirel'] = self._info['multirel']
-        for v in range(nr):
-            C.addNode(v+1,1); C._nodes[v+1][3] = dict(self._nodes[v+1][3])
-            C._nodes[v+1][3]['mode'] = 1
-        for t in self.nodesMode(2):
-            for p in self.inStar(t):
-                u = self.twin(t,p); Apw = self._links[p][4][key]
-                for q in self.inStar(t):
-                    v = self.twin(t,q)
-                    if u<=v:
-                        s = TQ.TQ.prod(Apw,self._links[q][4][key])
-                        if s==[]: continue
-                        r = (u,v)
-                        if (lType=='edge') or (lType=='double'):
-                            if not r in C._links:
-                                C.addEdge(u,v,lid=r,w={key: []})
-                            if (u!=v) and (lType=='double'): s = TQ.TQ.sum(s,s)
-                            C._links[r][4][key] = TQ.TQ.sum(C._links[r][4][key],s)
-                        else:
-                            if not r in C._links:
-                                C.addArc(u,v,lid=r,w={key: []})
-                            C._links[r][4][key] = TQ.TQ.sum(C._links[r][4][key],s)
-                            if u!=v:
-                                rr = (v,u)
-                                if not rr in C._links:
-                                    C.addArc(v,u,lid=rr,w={key: []})
-                                C._links[rr][4][key] = C._links[r][4][key]
-        return C
-    def TQtwo2oneCols(self,lType='edge',key='tq'):
-        nr,nc = self._info['dim']
-        C = Network(); C._info['mode'] = 1; C._info['nNodes'] = nc
-        C._info['temporal'] = True; C._info['simple'] = True
-        C._info['network'] = 'ProC('+self._info['network']+')'
-        C._info['title'] = 'PROC('+self._info['title']+')'
-        C._info['time'] = self._info['time']
-        if 'legends' in self._info: C._info['legends']['Tlabs'] = \
-            self._info['legends']['Tlabs']
-        C._info['meta'] = self._info['meta']
-        C._info['required'] = self._info['required']
-        C._info['multirel'] = self._info['multirel']
-        for v in range(nc):
-            C.addNode(v+1,1); C._nodes[v+1][3] = dict(self._nodes[nr+v+1][3])
-            C._nodes[v+1][3]['mode'] = 1
-        for t in self.nodesMode(1):
-            for p in self.outStar(t):
-                u = self.twin(t,p)-nr; Apw = self._links[p][4][key]
-                for q in self.outStar(t):
-                    v = self.twin(t,q)-nr
-                    if u<=v:
-                        s = TQ.TQ.prod(Apw,self._links[q][4][key])
-                        if s==[]: continue
-                        r = (u,v)
-                        if (lType=='edge') or (lType=='double'):
-                            if not r in C._links:
-                                C.addEdge(u,v,lid=r,w={key: []})
-                            if (u!=v) and (lType=='double'): s = TQ.TQ.sum(s,s)
-                            C._links[r][4][key] = TQ.TQ.sum(C._links[r][4][key],s)
-                        else:
-                            if not r in C._links:
-                                C.addArc(u,v,lid=r,w={key: []})
-                            C._links[r][4][key] = TQ.TQ.sum(C._links[r][4][key],s)
-                            if u!=v:
-                                rr = (v,u)
-                                if not rr in C._links:
-                                    C.addArc(v,u,lid=rr,w={key: []})
-                                C._links[rr][4][key] = C._links[r][4][key]
-        return C
-    def TQtwo2oneNorm(self,nType='normal',key='tq'):
-    # nType in { 'normal', 'Newman' }
-        nr,nc = self._info['dim']
-        C = Network(); C._info['mode'] = 1; C._info['nNodes'] = nc
-        C._info['temporal'] = True; C._info['simple'] = True
-        C._info['network'] = nType+'('+self._info['network']+')'
-        C._info['title'] = nType+'('+self._info['title']+')'
-        C._info['time'] = self._info['time']
-        if 'legends' in self._info: C._info['legends']['Tlabs'] = \
-            self._info['legends']['Tlabs']
-        C._info['meta'] = self._info['meta']
-        C._info['required'] = self._info['required']
-        C._info['multirel'] = self._info['multirel']
-        for v in range(nc):
-            C.addNode(v+1,1); C._nodes[v+1][3] = dict(self._nodes[nr+v+1][3])
-            C._nodes[v+1][3]['mode'] = 1
-        d = [ self.outDegree(v) for v in self.nodesMode(1) ]
-        for t in self.nodesMode(1):
-            d1 = max(1,d[t-1])
-            d2 = d1 if nType=='normal' else max(1,d[t-1]-1)
-            for p in self.outStar(t):
-                u = self.twin(t,p)-nr; Apw = self._links[p][4][key]
-                for q in self.outStar(t):
-                    v = self.twin(t,q)-nr
-                    if u<=v:
-                        s = TQ.TQ.prod(Apw,self._links[q][4][key])
-                        if s==[]: continue
-                        s = TQ.TQ.prodConst(s,1/d1/d2)
-                        r = (u,v)
-                        if (u!=v): s = TQ.TQ.sum(s,s)
-                        if (u<v) or (nType=='normal'):
-                            if not r in C._links: C.addEdge(u,v,lid=r,w={key: []})
-                            C._links[r][4][key] = TQ.TQ.sum(C._links[r][4][key],s)
-        return C
-    def TQmultiply(A,B,oneMode=False,keyA='tq',keyB='tq'):
-        nar,nac = A._info['dim']; nbr,nbc = B._info['dim']
-        if nac != nbr: raise Network.NetworkError(
-            "Noncompatible Networks {0} != {1}".format(nac,nbr))
-        if oneMode and (nar != nbc): raise Network.NetworkError(
-            "Product is not a one-mode Network {0} != {1}".format(nar,nbc))
-        C = Network(); C._info['mode'] = 2; C._info['dim'] = [nar,nbc]
-        C._info['temporal'] = True; C._info['simple'] = True
-        C._info['network'] = '('+A._info['network']+') X ('+B._info['network']+')'
-        C._info['title'] = 'PROD('+A._info['title']+', '+B._info['title']+')'
-        C._info['time'] = A._info['time']
-        if 'legends' in A._info: C._info['legends']['Tlabs'] = \
-            A._info['legends']['Tlabs']
-        C._info['meta'] = A._info['meta']
-        C._info['required'] = A._info['required']
-        C._info['multirel'] = A._info['multirel']
-        C._info['mode'] = 1 if oneMode else 2
-        C._info['nNodes'] = nar if oneMode else nar+nbc
-        for v in range(nar):
-            C.addNode(v+1,1); C._nodes[v+1][3] = dict(A._nodes[v+1][3])
-        if not oneMode:
-            for v in range(nar,nar+nbc):
-                C.addNode(v+1,2)
-                C._nodes[v+1][3] = dict(B._nodes[v+1+nbr-nar][3])
-        for t in A.nodesMode(2):
-            for p in A.inStar(t):
-                u = A.twin(t,p); Apw = A._links[p][4][keyA]
-                for q in B.outStar(t-nar):
-                    s = TQ.TQ.prod(Apw,B._links[q][4][keyB])
-                    if s==[]: continue
-                    v = B.twin(t-nar,q)-nbr
-                    if not oneMode: v = v+nar
-                    r = (u,v)
-                    if not r in C._links: C.addArc(u,v,lid=r,w={'tq':[]})
-                    C._links[r][4]['tq'] = TQ.TQ.sum(C._links[r][4]['tq'],s)
-        return C
-    def TQactivity(self,Rows,Cols):
-        s = []
-        for u in Rows:
-            for p in self.outStar(u):
-                v = self.twin(u,p)
-                if v in Cols: s = TQ.TQ.sum(s,self.getLink(p,'tq'))
-        return(s)
-    def TQnetDeg(self,u,key='tq'):
-        deg = []
-        for p in self.star(u):
-            deg = TQ.TQ.sum(deg,TQ.TQ.binary(self._links[p][4][key]))
-        return deg
-    def TQnetInDeg(self,u,key='tq'):
-        deg = []
-        for p in self.inStar(u):
-            deg = TQ.TQ.sum(deg,TQ.TQ.binary(self._links[p][4][key]))
-        return deg
-    def TQnetOutDeg(self,u,key='tq'):
-        deg = []
-        for p in self.outStar(u):
-            deg = TQ.TQ.sum(deg,TQ.TQ.binary(self._links[p][4][key]))
-        return deg
-    def TQnetSum(self,u,key='tq'):
-        s = []
-        for p in self.star(u):
-            s = TQ.TQ.sum(s,self._links[p][4][key])
-        return s
-    def TQnetInSum(self,u,key='tq'):
-        s = []
-        for p in self.inStar(u):
-            s = TQ.TQ.sum(s,self._links[p][4][key])
-        return s
-    def TQnetOutSum(self,u,key='tq'):
-        s = []
-        for p in self.outStar(u):
-            s = TQ.TQ.sum(s,self._links[p][4][key])
-        return s
-    def TQnetBin(self,key='tq'):
-        B = deepcopy(self)
-        for p in B._links:
-            B._links[p][4][key] = TQ.TQ.binary(B._links[p][4][key])
-        return B
-    def TQgraph2mat(self):
-        onemode = self._info['mode'] == 1
-        if onemode:
-            rows = self._nodes.keys(); cols = self._nodes.keys()
-        else:
-            rows = self.nodesMode(1); cols = self.nodesMode(2)
-        nr = len(list(rows)); nc = len(list(cols))
-        B = [[[] for v in range(nr)] for u in range(nc)]
-        for p in self._links.keys():
-            u = self._links[p][0]-1; v = self._links[p][1]-1
-            if not onemode: v = v - nr
-            B[u][v] = TQ.TQ.sum(B[u][v],self._links[p][4]['tq'])
-            if onemode and not self._links[p][2]: B[v][u] = B[u][v]
-        return B
+    def TQnormal(self,key='tq'):  return normalized temporal network
+
+    def TQnodeCut(self,cut,key='act'):  node cut of the temporal network for property key for TQ cut
+
+    def TQlinkCut(self,cut,key='tq'):  link cut of the temporal network for weight key for TQ cut
+
+    def TQtopLoops(self,key='tq',thresh=0):  list of top loop TQ weights key with the total value at least thresh
+
+    def TQtopLinks(self,key='tq',thresh=0):   list of top link TQ weights key with the total value at least thresh
+    
+    def TQtwo2oneRows(self,lType='edge',key='tq'):  two-mode temporal network row (first set) projection for weight key
+
+    def TQtwo2oneCols(self,lType='edge',key='tq'):  two-mode temporal network column (second set) projection for weight key
+
+    def TQtwo2oneNorm(self,nType='normal',key='tq'): two-mode temporal network row (first set) normalized projection for weight key
+     nType in { 'normal', 'Newman' }
+
+    def TQmultiply(A,B,oneMode=False,keyA='tq',keyB='tq'): return product of two-mode temporal networks
+
+    def TQactivity(self,Rows,Cols):  activity between sets of nodes Rows and Cols !!! ad parameter key
+
+    def TQnetDeg(self,u,key='tq'):  temporal degree of node u for weight key
+
+    def TQnetInDeg(self,u,key='tq'):   temporal indegree of node u for weight key
+
+    def TQnetOutDeg(self,u,key='tq'):  temporal outdegree of node u for weight key
+
+    def TQnetSum(self,u,key='tq'):  temporal sum of node u for weight key
+
+    def TQnetInSum(self,u,key='tq'):   temporal insum of node u for weight key
+
+    def TQnetOutSum(self,u,key='tq'):   temporal outsum of node u for weight key
+    
+    def TQnetBin(self,key='tq'): binarize TQ weights key in the network
+        
+    def TQgraph2mat(self):  convert the temporal network to its matrix for weight  !!! add a parameter key
+
     def Index(self): return { v[3]['lab']: k for k,v in self._nodes.items() }
+
     def TQgetLinkValue(self,i,lu,lv): return self._links[(i[lu],i[lv])][4]['tq']
 
 
