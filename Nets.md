@@ -1,42 +1,58 @@
 # Nets
 
+ Network analysis package
+by Batagelj, V.: 12. September 2010  Graph, later renamed to Net. 12. August 2017 renamed to Nets
+
+Libraries re, sys, os, json, TQ, datetime, platform
+ turtle, webbrowser, math, random,  itertools, warnings, copy, collections 
+
+## Basic constructors
+
+    def initNode(self,e): return self._links[e][0]
+
+    def termNode(self,e): return self._links[e][1]
+
+    def twin(self,u,e): twin node of a link e with the endnode u
+
+    def __init__(self,simple=False,mode=1,multirel=False,temporal=False,network="test",title="Test",):  creates an empty network
+
+    def __str__(self): converts the network into a string representation (don't use for larger networks)
+
+    __repr__ = __str__
+
+    def __len__(self): return len(self._nodes)  len G = number of nodes
+
+    def nodes(self):  list of nodes (as iterator)
+
+    def nodesMode(self,mode):  list of nodes of selected mode (as iterator)
+
+    def links(self):  list of links (as iterator)
+
+    def edges(self):   list of edges (as iterator)
+
+    def arcs(self):   list of arcs (as iterator)
+
+    def link(self,e): return self._links[e]  description of link e
+
+    def Info(self):  print basic properties of the network
+
+    def addNode(self,u,mode=1):  add new node to the network (of selected mode)
+
+    def addEdge(self,u,v,w={},rel=None,lid=None):  add new edge to the network; returns link's id
+
+    def addArc(self,u,v,w={},rel=None,lid=None):  add new arc to the network; returns link's id
+
+## Static methods
+
+
+    def location():  return [platform.uname()[1], os.getcwd()]
+
+    def turtleXY(T): return ((T[0]-0.5)*t.window_width(),(T[1]-0.5)*t.window_height())
+
+    def extractTQ(s):  converts string  s  into  TQ
+
 ```
-# -*- coding: UTF-8 -*-
-
-# Nets
-# renamed version of Graph
-# Network analysis package
-# by Batagelj, V.: 12. September 2010
-# change: 12. January 2014
-# change: 29. August 2016
-# change: 12. August 2017 - Graph renamed to Nets
-# change: 9. November 2018 - delLoops, TQtwo2oneNorm
-# change: 14. April 2019 - some problems in loadPajek - see code
-# change: 2. June 2020 - "standardization" in _info 'network' and 'title'
-# change: 12. June 2020 - delLink, BFSpair, biBFSpair
-# change: 21. June 2020 - biconnected components BCC, shortCyWeight
-# last change: 7. July 2020 - TQnormal
-# === To do =============================================================
-# Check loops in stars - apply set to union  !?
-# Remove intervals with value 0
-# Replace (u,v) in products with index
-# Remove n1 and n2 from link values
-# =======================================================================
-import re, sys, os, json, TQ, datetime, platform
-import turtle as t
-import webbrowser
-from math import *
-from random import random, randint, shuffle
-from itertools import chain
-from warnings import warn
-from search import Search
-from coloring import Coloring
-from copy import copy, deepcopy
-from collections import deque
-from collections import defaultdict  
-
-# http://www.w3schools.com/html/html_colornames.asp
-
+ 
 class Network(Search,Coloring):
     class NetworkError(RuntimeError): pass
 
@@ -45,136 +61,7 @@ class Network(Search,Coloring):
         'Salmon', 'SeaGreen']
     INFTY = float('inf')
     
-    @staticmethod
-    def location():
-        return [platform.uname()[1], os.getcwd()]
-    @staticmethod
-    def turtleXY(T):
-        return ((T[0]-0.5)*t.window_width(),(T[1]-0.5)*t.window_height())
-    @staticmethod
-    def extractTQ(s):
-        l = s.find('['); r = s.rfind(']')
-        S = s[l+1:r].split(','); tq = []
-        for e in S:
-            L = e.split('-'); t1 = eval(L[0])
-            if len(L)>1: t2 = 999999999 if '*' in L[1] else eval(L[1])+1
-            else: t2 = t1+1
-            tq.append([t1,t2,1])
-        return tq
-    def initNode(self,e): return self._links[e][0]
-    def termNode(self,e): return self._links[e][1]
-    def twin(self,u,e):
-        S={self.initNode(e),self.termNode(e)}
-        if not (u in S):
-            warn("Node {0} not on link {1}".format(u,e))
-            return None
-        elif len(S)==1: return u
-        else: return (S-{u}).pop()
-    def __init__(self,simple=False,mode=1,multirel=False,temporal=False,
-        network="test",title="Test",):
-        self._linkId = 0
-        self._info = {'simple': simple,'mode': mode,'multirel':multirel,
-            'temporal':temporal,'network':network,'title':title,'meta':[],
-            'legends':{}}
-        self._info['required'] = {"nodes":['id','mode','lab'],
-            'links':['n1', 'n2', 'type']}
-        self._nodes = {}
-        self._links = {}
-    def __str__(self): return "Nets:\nNodes: "+ \
-        str(list(self.nodes()))+"\nLinks: "+ \
-        str([("A" if self._links[e][2] else "E")+str(e)+ \
-        str((self.initNode(e),self.termNode(e))) for e in self.links()])
-    __repr__ = __str__
-    def __len__(self): return len(self._nodes)
-    def nodes(self):
-        for u in self._nodes.keys(): yield u
-    def nodesMode(self,mode):
-        for u in self._nodes.keys():
-            if 'mode' in self._nodes[u][3].keys():
-                if self._nodes[u][3]['mode'] == mode: yield u
-            elif mode == 1: yield u
-    def links(self):
-        for e in self._links.keys(): yield e
-    def edges(self):
-        for e in self._links.keys():
-            if not self._links[e][2]: yield e
-    def arcs(self):
-        for a in self._links.keys():
-            if self._links[a][2]: yield a
-    def link(self,e): return self._links[e]
-    def Info(self):
-        simple = self._info.get('simple',False)
-        temporal = self._info.get('temporal',False)
-        org = self._info.get('org',1)
-        mode = self._info.get('mode',1)
-        network = self._info.get('network',"test")
-        title = self._info.get('title',"testSAVE")
-        multirel = self._info.get('multirel',False)
-        # meta =  self._info.get('meta',[])
-        # trace = self._info.get('trace',[])
-        # required = self._info.get('required',{})
-        nNodes = len(self._nodes)
-        nEdges = len(list(self.edges()))
-        nArcs = len(list(self.arcs()))
-        directed = nEdges==0
-        print("\nnetwork: ",network,"\n",title,"\nsimple=",simple,
-            " directed=",directed," org=",org," mode=",mode,
-            " multirel=",multirel," temporal=",temporal,"\nnodes=",nNodes,
-            " links=",nArcs+nEdges," arcs=",nArcs," edges=",nEdges)
-        if mode==2:
-            n1 = len(list(self.nodesMode(1)))
-            n2 = nNodes - n1
-            print("nodes1=",n1," nodes2=",n2)
-        if temporal:
-            minT = self._info['time'][0]
-            maxT = self._info['time'][1]
-            print("Tmin=",minT," Tmax=",maxT)
 
-    def addNode(self,u,mode=1):
-        if (not u in self._nodes):
-            self._nodes[u] = [{},{},{},{}]
-            if self._info['mode'] > 1:
-                self._nodes[u][3]['mode'] = mode
-        else: raise self.NetworkError(
-            "Node {0} already defined".format(u))
-    def addEdge(self,u,v,w={},rel=None,lid=None):
-        p,q = (u,v) if u < v else (v,u)
-        linked = q in self._nodes[p][0]
-        if not linked:
-            if lid == None:
-                self._linkId += 1; lid = self._linkId
-            self._nodes[p][0][q] = [lid]
-            self._nodes[q][0][p] = [lid]
-            self._links[lid] = [p,q,False,rel,w]
-        elif not self._info['simple']:
-            if lid == None:
-                self._linkId += 1; lid = self._linkId
-            self._nodes[p][0][q].append(lid)
-            self._nodes[q][0][p].append(lid)
-            self._links[lid] = [p,q,False,rel,w]
-        else: raise self.NetworkError(
-            "Link {0} already defined".format((u,v)))
-        return lid
-    def addArc(self,u,v,w={},rel=None,lid=None):
-        try: linked = v in self._nodes[u][2]
-        except: raise Network.NetworkError(    # *****
-            "Problems in arc {} {} {}".format(u,v,w))
-        # linked = v in self._nodes[u][2]
-        if not linked:
-            if lid == None:
-                self._linkId += 1; lid = self._linkId
-            self._nodes[u][2][v] = [lid]
-            self._nodes[v][1][u] = [lid]
-            self._links[lid] = [u,v,True,rel,w]
-        elif not self._info['simple']:
-            if lid == None:
-                self._linkId += 1; lid = self._linkId
-            self._nodes[u][2][v].append(lid)
-            self._nodes[v][1][u].append(lid)
-            self._links[lid] = [u,v,True,rel,w]
-        else: raise self.NetworkError(
-            "Link {0} already defined".format((u,v)))
-        return lid
     def neighbors(self,u):
         return (set(self._nodes[u][0].keys()) |
                 set(self._nodes[u][1].keys()) |
