@@ -282,7 +282,6 @@ Libraries re, sys, os, json, TQ, datetime, platform
     def extractTQ(s):  converts string  s  into  TQ
 
 ```
- 
 class Network(Search,Coloring):
     class NetworkError(RuntimeError): pass
 
@@ -290,11 +289,4 @@ class Network(Search,Coloring):
         'Yellow', 'Brown', 'Orange', 'Lime', 'Pink', 'Purple', 'Orchid',
         'Salmon', 'SeaGreen']
     INFTY = float('inf')
-    
-
-
-
-# if __name__ == '__main__':
-
-
 ```
