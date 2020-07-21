@@ -230,13 +230,6 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
     def acyImportance(self,alpha,key='aImp'):  acyclic importance
     #   CDG, Paris, 21.10.2012
-        for v in self.nodes():
-            self.setNode(v,'outD',self.outDegree(v))
-        for v in self.topologicalOrder():
-            s = 1
-            for u in self.inNeighbors(v):
-                s = s + alpha*self.getNode(u,key)/self.getNode(u,'outD')
-            self.setNode(v,key,s)
 
     def acyProbFlow(self,key='aPflow'):  acyclic probability flow
     #   Jena-Frankfurt, 5.7.2013   ~ acyImportance; alpha=1, standardized wo feed-back
@@ -247,9 +240,6 @@ Libraries re, sys, os, json, TQ, datetime, platform
     def tSkelet(self):   Transitive skeleton
 
     def cSkelet(self):  Transitive skeleton count in node property 'depth'; return depth distribution
-        print('Transitive skeleton count')
-        self.depth(); hMax = 0
-        for i in range(len(self)): hMax = max(hMax,self.getNode(i+1,'depth'))
 
     # adapted from Rodion Efremov's Breadth-first search: traditional and bidirectional in Python
     # https://codereview.stackexchange.com/questions/111208/breadth-first-search-traditional-and-bidirectional-in-python
