@@ -169,14 +169,14 @@ Libraries re, sys, os, json, TQ, datetime, platform
 ## Input / Output
 
     def loadPajek(file):   load Pajek file into network; return network
-# problems with names containing [ or ]
-# in case of problem with an UTF-8 file add a comment as the first line
-# see: https://github.com/bavla/SocNet/wiki/NumAuthors
+    # problems with names containing [ or ]
+    # in case of problem with an UTF-8 file add a comment as the first line
+    # see: https://github.com/bavla/SocNet/wiki/NumAuthors
 
     def loadNetsJSON(file, encoding='utf-8'):  load and return network described in NetsJSON
 
     def savePajek(self,file,key='w',coord=True):  save network as Pajek file for weight key
-# sprogramiraj še za dvodelna omrežja
+    # sprogramiraj še za dvodelna omrežja
 
     def oneMode2netsJSON(yFile,netFile,jsonFile,instant=True,key='w',replace=True,indent=None):
     convert Pajek's year partition and one-mode network in temporal network in NetsJSON
