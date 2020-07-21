@@ -8,21 +8,21 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
 ## Basic constructors
 
-    def initNode(self,e): return self._links[e][0]
+**Nets(self,simple=False,mode=1,multirel=False,temporal=False,network="test",title="Test")** :  returns an empty Nets network
 
-    def termNode(self,e): return self._links[e][1]
+**Net.initNode(e)** : returns the initial node of the link **e**
 
-    def twin(self,u,e): twin node of a link e with the endnode u
+**Net.termNode(e)** : returns the terminal node of the link **e**
 
-    def __init__(self,simple=False,mode=1,multirel=False,temporal=False,network="test",title="Test",):  creates an empty network
+**Net.twin(u,e)** : returns the twin node of the link **e** with the endnode **u**
 
-    def __str__(self): converts the network into a string representation (don't use for larger networks)
+**Net.repr()** : converts the network into a string representation (to be changed to NetsJSON)
 
-    __repr__ = __str__
+**Net.str()** : converts the network into an informal string representation for printing (don't use for larger networks); currently str = repr - to be changed
 
-    def __len__(self): return len(self._nodes)  len G = number of nodes
+**Net.len()** or **len(Net)** : returns number of nodes
 
-    def nodes(self):  list of nodes (as iterator)
+**Net.nodes()** :  list of nodes (as iterator)
 
     def nodesMode(self,mode):  list of nodes of selected mode (as iterator)
 
