@@ -122,98 +122,6 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
 ## Multiplication
 
-## TQ
-
-    def TQnormal(self,key='tq'):  return normalized temporal network
-
-    def TQnodeCut(self,cut,key='act'):  node cut of the temporal network for property key for TQ cut
-
-    def TQlinkCut(self,cut,key='tq'):  link cut of the temporal network for weight key for TQ cut
-
-    def TQtopLoops(self,key='tq',thresh=0):  list of top loop TQ weights key with the total value at least thresh
-
-    def TQtopLinks(self,key='tq',thresh=0):   list of top link TQ weights key with the total value at least thresh
-    
-    def TQtwo2oneRows(self,lType='edge',key='tq'):  two-mode temporal network row (first set) projection for weight key
-
-    def TQtwo2oneCols(self,lType='edge',key='tq'):  two-mode temporal network column (second set) projection for weight key
-
-    def TQtwo2oneNorm(self,nType='normal',key='tq'): two-mode temporal network row (first set) normalized projection for weight key
-     nType in { 'normal', 'Newman' }
-
-    def TQmultiply(A,B,oneMode=False,keyA='tq',keyB='tq'): return product of two-mode temporal networks
-
-    def TQactivity(self,Rows,Cols):  activity between sets of nodes Rows and Cols !!! ad parameter key
-
-    def TQnetDeg(self,u,key='tq'):  temporal degree of node u for weight key
-
-    def TQnetInDeg(self,u,key='tq'):   temporal indegree of node u for weight key
-
-    def TQnetOutDeg(self,u,key='tq'):  temporal outdegree of node u for weight key
-
-    def TQnetSum(self,u,key='tq'):  temporal sum of node u for weight key
-
-    def TQnetInSum(self,u,key='tq'):   temporal insum of node u for weight key
-
-    def TQnetOutSum(self,u,key='tq'):   temporal outsum of node u for weight key
-    
-    def TQnetBin(self,key='tq'): binarize TQ weights key in the network
-        
-    def TQgraph2mat(self):  convert the temporal network to its matrix for weight  !!! add a parameter key
-
-    def Index(self): return { v[3]['lab']: k for k,v in self._nodes.items() }
-
-    def TQgetLinkValue(self,i,lu,lv): return self._links[(i[lu],i[lv])][4]['tq']
-
-
-## Input / Output
-
-    def loadPajek(file):   load Pajek file into network; return network
-    # problems with names containing [ or ]
-    # in case of problem with an UTF-8 file add a comment as the first line
-    # see: https://github.com/bavla/SocNet/wiki/NumAuthors
-
-    def loadNetsJSON(file, encoding='utf-8'):  load and return network described in NetsJSON
-
-    def savePajek(self,file,key='w',coord=True):  save network as Pajek file for weight key
-    # sprogramiraj še za dvodelna omrežja
-
-    def oneMode2netsJSON(yFile,netFile,jsonFile,instant=True,key='w',replace=True,indent=None):
-    convert Pajek's year partition and one-mode network in temporal network in NetsJSON
-
-    def twoMode2netsJSON(yFile,netFile,jsonFile,instant=True,key='w', replace=True,indent=None):
-    convert Pajek's year partition and two-mode network in temporal network in NetsJSON
-    replace=True - remove links with weight key, they are replaced by tq  !!! add parameter tq
-
-    def loadPajekClu(self,key,file):  load Pajek's partition as property  key
-
-    def savePajekClu(self,key,file):  save property key as Pajek's partition
-
-    def loadPajekVec(self,key,file):  load Pajek's vector as property  key
-
-    def savePajekVec(self,key,file):  save property key as Pajek's vector
-
-
-## Static methods
-
-
-    def location():  return [platform.uname()[1], os.getcwd()]
-
-    def turtleXY(T): return ((T[0]-0.5)*t.window_width(),(T[1]-0.5)*t.window_height())
-
-    def extractTQ(s):  converts string  s  into  TQ
-
-```
- 
-class Network(Search,Coloring):
-    class NetworkError(RuntimeError): pass
-
-    Colors = ['White','Black','Red','Blue','Green','Magenta','Cyan',
-        'Yellow', 'Brown', 'Orange', 'Lime', 'Pink', 'Purple', 'Orchid',
-        'Salmon', 'SeaGreen']
-    INFTY = float('inf')
-    
-
     def two2oneEq(self,noDup=True):
 # check - probably needs rewriting
         n1 = len(list(self.nodesMode(1)))
@@ -372,6 +280,99 @@ class Network(Search,Coloring):
                 if not edge in G._links: break
             G.addEdge(u,v)
         return G
+
+## TQ
+
+    def TQnormal(self,key='tq'):  return normalized temporal network
+
+    def TQnodeCut(self,cut,key='act'):  node cut of the temporal network for property key for TQ cut
+
+    def TQlinkCut(self,cut,key='tq'):  link cut of the temporal network for weight key for TQ cut
+
+    def TQtopLoops(self,key='tq',thresh=0):  list of top loop TQ weights key with the total value at least thresh
+
+    def TQtopLinks(self,key='tq',thresh=0):   list of top link TQ weights key with the total value at least thresh
+    
+    def TQtwo2oneRows(self,lType='edge',key='tq'):  two-mode temporal network row (first set) projection for weight key
+
+    def TQtwo2oneCols(self,lType='edge',key='tq'):  two-mode temporal network column (second set) projection for weight key
+
+    def TQtwo2oneNorm(self,nType='normal',key='tq'): two-mode temporal network row (first set) normalized projection for weight key
+     nType in { 'normal', 'Newman' }
+
+    def TQmultiply(A,B,oneMode=False,keyA='tq',keyB='tq'): return product of two-mode temporal networks
+
+    def TQactivity(self,Rows,Cols):  activity between sets of nodes Rows and Cols !!! ad parameter key
+
+    def TQnetDeg(self,u,key='tq'):  temporal degree of node u for weight key
+
+    def TQnetInDeg(self,u,key='tq'):   temporal indegree of node u for weight key
+
+    def TQnetOutDeg(self,u,key='tq'):  temporal outdegree of node u for weight key
+
+    def TQnetSum(self,u,key='tq'):  temporal sum of node u for weight key
+
+    def TQnetInSum(self,u,key='tq'):   temporal insum of node u for weight key
+
+    def TQnetOutSum(self,u,key='tq'):   temporal outsum of node u for weight key
+    
+    def TQnetBin(self,key='tq'): binarize TQ weights key in the network
+        
+    def TQgraph2mat(self):  convert the temporal network to its matrix for weight  !!! add a parameter key
+
+    def Index(self): return { v[3]['lab']: k for k,v in self._nodes.items() }
+
+    def TQgetLinkValue(self,i,lu,lv): return self._links[(i[lu],i[lv])][4]['tq']
+
+
+## Input / Output
+
+    def loadPajek(file):   load Pajek file into network; return network
+    # problems with names containing [ or ]
+    # in case of problem with an UTF-8 file add a comment as the first line
+    # see: https://github.com/bavla/SocNet/wiki/NumAuthors
+
+    def loadNetsJSON(file, encoding='utf-8'):  load and return network described in NetsJSON
+
+    def savePajek(self,file,key='w',coord=True):  save network as Pajek file for weight key
+    # sprogramiraj še za dvodelna omrežja
+
+    def oneMode2netsJSON(yFile,netFile,jsonFile,instant=True,key='w',replace=True,indent=None):
+    convert Pajek's year partition and one-mode network in temporal network in NetsJSON
+
+    def twoMode2netsJSON(yFile,netFile,jsonFile,instant=True,key='w', replace=True,indent=None):
+    convert Pajek's year partition and two-mode network in temporal network in NetsJSON
+    replace=True - remove links with weight key, they are replaced by tq  !!! add parameter tq
+
+    def loadPajekClu(self,key,file):  load Pajek's partition as property  key
+
+    def savePajekClu(self,key,file):  save property key as Pajek's partition
+
+    def loadPajekVec(self,key,file):  load Pajek's vector as property  key
+
+    def savePajekVec(self,key,file):  save property key as Pajek's vector
+
+
+## Static methods
+
+
+    def location():  return [platform.uname()[1], os.getcwd()]
+
+    def turtleXY(T): return ((T[0]-0.5)*t.window_width(),(T[1]-0.5)*t.window_height())
+
+    def extractTQ(s):  converts string  s  into  TQ
+
+```
+ 
+class Network(Search,Coloring):
+    class NetworkError(RuntimeError): pass
+
+    Colors = ['White','Black','Red','Blue','Green','Magenta','Cyan',
+        'Yellow', 'Brown', 'Orange', 'Lime', 'Pink', 'Purple', 'Orchid',
+        'Salmon', 'SeaGreen']
+    INFTY = float('inf')
+    
+
     def seqColoring(self,key='col'):
         fresh = 0; pal = set(range(1,20))
         for v in self.nodes(): self.setNode(v,key,fresh)
