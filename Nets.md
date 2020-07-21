@@ -102,6 +102,29 @@ Libraries re, sys, os, json, TQ, datetime, platform
         
     def __iter__(self): for v in self._nodes.keys(): yield v
 
+## Mixed
+
+    def degree(self,u):  degree of node  u
+
+    def inDegree(self,u): indegree of node u
+
+    def outDegree(self,u): outdegree of node  u
+
+    def pairs2edges(self):  convert symmetric directed network into the corresponding undirected network
+
+    def topLinks(self,key='w',thresh=0,NA=0):  returns list of top values of the weight key larger or equal to thresh; missing weights get value NA
+        
+    def reverse(self):  transpose one-mode network (internal fast procedure)
+       
+    def transpose(self): transpose the network - reverse the direction of arcs
+
+    def one2twoMode(self):  transform one-mode into two-mode network (both sets equal)
+
+## Multiplication
+
+## TQ
+
+
 ## Static methods
 
 
@@ -122,74 +145,6 @@ class Network(Search,Coloring):
     INFTY = float('inf')
     
 
-    def degree(self,u): return len(list(self.star(u)))
-    def inDegree(self,u): return len(list(self.inStar(u)))
-    def outDegree(self,u): return len(list(self.outNeighbors(u)))
-    def pairs2edges(self):
-        S = Network()
-        S._info = deepcopy(self._info)
-        for u in self._nodes:
-            ed,ia,oa,pr = self._nodes[u]
-            S._nodes[u] = [{},{},{},pr]
-        for p in self._links:
-            u,v,d,r,w = self._links[p]
-            if u<=v: lid=S.addEdge(u,v,w=w)
-        return S
-    def topLinks(self,key='w',thresh=0,NA=0):
-        def takeFifth(elem): return elem[4]
-        JJ = list(self.links())
-        JJE = [[u,v,self._nodes[u][3]['lab'],self._nodes[v][3]['lab'],
-                self._links[(u,v)][4].get(key,NA)] for u,v in JJ]
-        T = [ c for c in JJE if c[4] >= thresh]
-        T.sort(key=takeFifth,reverse=True)
-        return(T)
-    def reverse(self):
-        R = Network()
-        R._info = copy(self._info)
-        R._info['network'] = 'Tran('+self._info['network']+')'
-        R._info['title'] = 'TRAN('+self._info['title']+')'
-        for v in self._nodes.keys():
-            R._nodes[v] = [ dict(self._nodes[v][0]),
-                dict(self._nodes[v][2]),dict(self._nodes[v][1]),
-                dict(self._nodes[v][3]) ]
-        for e in self._links.keys(): R._links[e] = dict(self._links[e])
-        return R
-    def transpose(self):
-        if self._info['mode'] == 1: return self.reverse()
-        T = Network()
-        nr, nc = self._info['dim']
-        T._info = deepcopy(self._info)
-        T._info['network'] = 'Tran('+self._info['network']+')'
-        T._info['title'] = 'TRAN('+self._info['title']+')'
-        for v in self._nodes.keys():
-            if self._nodes[v][3]['mode']==1:
-                t = v+nc; mode = 2
-            else: t = v-nr; mode = 1
-            T.addNode(t)
-            T._nodes[t][3] = dict(self._nodes[v][3])
-            T._nodes[t][3]['mode'] = mode
-        for p in self._links.keys():
-            u,v,directed,r,w = self._links[p]
-            if directed: T.addArc(v-nr,u+nc,w,r,lid=p)
-            else: T.addEdge(v-nr,u+nc,w,r,lid=p)
-        T._info['dim'] = [nc,nr]
-        return T
-    def one2twoMode(self):
-        T = Network(); n = len(self._nodes)
-        T._info = copy(self._info); T._info['mode'] = 2
-        T._info['dim'] = (n,n)
-        T._info['network'] = '1to2('+self._info['network']+')'
-        T._info['title'] = '1TO2('+self._info['title']+')'
-        for v in self._nodes.keys():
-            T.addNode(v,1); T.addNode(v+n,2)
-            T._nodes[v][3] = copy(self._nodes[v][3])
-            T._nodes[v+n][3] = copy(self._nodes[v][3])
-            T._nodes[v][3]['mode'] = 1; T._nodes[v+n][3]['mode'] = 2
-        for p in self._links.keys():
-        	u,v,directed,r,w = self._links[p]
-        	if directed: T.addArc(u,v+n,w,r)
-        	else: T.addArc(u,v+n,w,r); T.addArc(v,u+n,w,r)
-        return T
     def two2oneEq(self,noDup=True):
 # check - probably needs rewriting
         n1 = len(list(self.nodesMode(1)))
