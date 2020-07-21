@@ -166,111 +166,8 @@ Libraries re, sys, os, json, TQ, datetime, platform
     def TQgetLinkValue(self,i,lu,lv): return self._links[(i[lu],i[lv])][4]['tq']
 
 
-## Static methods
+## Input / Output
 
-
-    def location():  return [platform.uname()[1], os.getcwd()]
-
-    def turtleXY(T): return ((T[0]-0.5)*t.window_width(),(T[1]-0.5)*t.window_height())
-
-    def extractTQ(s):  converts string  s  into  TQ
-
-```
- 
-class Network(Search,Coloring):
-    class NetworkError(RuntimeError): pass
-
-    Colors = ['White','Black','Red','Blue','Green','Magenta','Cyan',
-        'Yellow', 'Brown', 'Orange', 'Lime', 'Pink', 'Purple', 'Orchid',
-        'Salmon', 'SeaGreen']
-    INFTY = float('inf')
-    
-
-    def two2oneEq(self,noDup=True):
-# check - probably needs rewriting
-        n1 = len(list(self.nodesMode(1)))
-        n2 = len(list(self.nodesMode(2)))
-        if n1 != n2: raise Network.NetworkError(
-            "Nonsquare two-mode Network {0} != {1}".format(n1,n2))
-        G = Network()
-        G._info = copy(self._info); G._info['mode'] = 1
-        for v in self.nodesMode(1):
-            G.addNode(v); G._nodes[v][3] = dict(self._nodes[v][3])
-            del(G._nodes[v][3]['mode'])
-        for p in self._links.keys():
-            u,v,k = p
-            q = (u,v-n1,k) if (k < 0) or (u < v-n1) else (v-n1,u,k)
-            u,v,k = q; add = True
-#            print('p =',p,' q =',q)
-            if k < 0: G.addArc(u,v,-k)
-            elif not((q in G._links) and noDup): G.addEdge(u,v,k)
-            else: add = False
-            if add:
-                G._links[q] = dict(self._links[p])
-#                print('p =',p,' q =',q,self._links[p])
-        return G
-    def two2oneRows(self,key='w'):
-        nr,nc = self._info['dim']
-        G = Network(); G._info['mode'] = 1; G._info['nNodes'] = nr
-        G._info['simple'] = True
-        G._info['network'] = 'ProR('+self._info['network']+')'
-        G._info['title'] = 'PROR('+self._info['title']+')'
-        for v in self.nodesMode(1):
-            G.addNode(v,1); G._nodes[v][3] = dict(self._nodes[v][3])
-#            del(G._nodes[v][3]['mode'])
-        for t in self.nodesMode(2):
-            for p in self.inStar(t):
-                u = self.twin(t,p); pw = self._links[p][4][key]
-                for q in self.inStar(t):
-                    v = self.twin(t,q); r = (u,v)
-                    if not r in G._links: G._links[r] = [ u,v,True,None,{key:0} ]
-                    G._links[r][4][key] += pw*self._links[q][4][key]
-        return G
-    def two2oneCols(self, key='w'):
-        nr,nc = self._info['dim']
-        G = Network(); G._info['mode'] = 1; G._info['nNodes'] = nc
-        G._info['simple'] = True
-        G._info['network'] = 'ProC('+self._info['network']+')'
-        G._info['title'] = 'PROC('+self._info['title']+')'
-        for v in range(nc):
-            C.addNode(v+1,1); C._nodes[v+1][3] = dict(self._nodes[nr+v+1][3])
-#            del(G._nodes[v-nr][3]['mode'])
-        for t in self.nodesMode(1):
-            for p in self.outStar(t):
-                u = self.twin(t,p)-nr; pw = self._links[p][4][key]
-                for q in self.outStar(t):
-                    v = self.twin(t,q)-nr; r = (u,v)
-                    if not r in G._links: G._links[r] = [ u,v,True,None,{key:0} ]
-                    G._links[r][4][key] += pw*self._links[q][4][key]
-        return G
-    def multiply(A,B,key='w',oneMode=False):
-        nar,nac = A._info['dim']; nbr,nbc = B._info['dim']
-        if nac != nbr: raise Network.NetworkError(
-            "Noncompatible Networks {0} != {1}".format(nac,nbr))
-        if oneMode and (nar != nbc): raise Network.NetworkError(
-            "Product is not a one-mode Network {0} != {1}".format(nar,nbc))
-        C = Network(); C._info['simple'] = True
-        C._info['network'] = '('+A._info['network']+') X ('+B._info['network']+')'
-        C._info['title'] = 'PROD('+A._info['title']+', '+B._info['title']+')'
-        C._info['mode'] = 1 if oneMode else 2; C._info['dim'] = [nar,nbc]
-        C._info['nNodes'] = nar if oneMode else nar+nbc
-        for v in range(nar):
-            C.addNode(v+1,1); C._nodes[v+1][3] = dict(A._nodes[v+1][3])
-        if not oneMode:
-            for v in range(nar,nar+nbc):
-                C.addNode(v+1,2)
-                C._nodes[v+1][3] = dict(B._nodes[v+1+nbr-nar][3])
-        for t in A.nodesMode(2):
-            for p in A.inStar(t):
-                u = A.twin(t,p); Apw = A._links[p][4][key]
-                for q in B.outStar(t-nar):
-                    v = B.twin(t-nar,q)-nbr
-                    if not oneMode: v = v+nar
-                    r = (u,v)
-                    if not r in C._links: C._links[r] = \
-                       [ u, v, True, None, {key: 0} ]
-                    C._links[r][4][key] += Apw*B._links[q][4][key]
-        return C
     def loadPajek(file):
 # problems with names containing [ or ]
 # in case of problem with an UTF-8 file add a comment as the first line
@@ -629,6 +526,113 @@ class Network(Search,Coloring):
         vec.write('*vertices '+str(n)+'\n')
         for i in range(n): vec.write(str(self.getNode(i+1,key))+'\n')
         vec.close()
+
+
+## Static methods
+
+
+    def location():  return [platform.uname()[1], os.getcwd()]
+
+    def turtleXY(T): return ((T[0]-0.5)*t.window_width(),(T[1]-0.5)*t.window_height())
+
+    def extractTQ(s):  converts string  s  into  TQ
+
+```
+ 
+class Network(Search,Coloring):
+    class NetworkError(RuntimeError): pass
+
+    Colors = ['White','Black','Red','Blue','Green','Magenta','Cyan',
+        'Yellow', 'Brown', 'Orange', 'Lime', 'Pink', 'Purple', 'Orchid',
+        'Salmon', 'SeaGreen']
+    INFTY = float('inf')
+    
+
+    def two2oneEq(self,noDup=True):
+# check - probably needs rewriting
+        n1 = len(list(self.nodesMode(1)))
+        n2 = len(list(self.nodesMode(2)))
+        if n1 != n2: raise Network.NetworkError(
+            "Nonsquare two-mode Network {0} != {1}".format(n1,n2))
+        G = Network()
+        G._info = copy(self._info); G._info['mode'] = 1
+        for v in self.nodesMode(1):
+            G.addNode(v); G._nodes[v][3] = dict(self._nodes[v][3])
+            del(G._nodes[v][3]['mode'])
+        for p in self._links.keys():
+            u,v,k = p
+            q = (u,v-n1,k) if (k < 0) or (u < v-n1) else (v-n1,u,k)
+            u,v,k = q; add = True
+#            print('p =',p,' q =',q)
+            if k < 0: G.addArc(u,v,-k)
+            elif not((q in G._links) and noDup): G.addEdge(u,v,k)
+            else: add = False
+            if add:
+                G._links[q] = dict(self._links[p])
+#                print('p =',p,' q =',q,self._links[p])
+        return G
+    def two2oneRows(self,key='w'):
+        nr,nc = self._info['dim']
+        G = Network(); G._info['mode'] = 1; G._info['nNodes'] = nr
+        G._info['simple'] = True
+        G._info['network'] = 'ProR('+self._info['network']+')'
+        G._info['title'] = 'PROR('+self._info['title']+')'
+        for v in self.nodesMode(1):
+            G.addNode(v,1); G._nodes[v][3] = dict(self._nodes[v][3])
+#            del(G._nodes[v][3]['mode'])
+        for t in self.nodesMode(2):
+            for p in self.inStar(t):
+                u = self.twin(t,p); pw = self._links[p][4][key]
+                for q in self.inStar(t):
+                    v = self.twin(t,q); r = (u,v)
+                    if not r in G._links: G._links[r] = [ u,v,True,None,{key:0} ]
+                    G._links[r][4][key] += pw*self._links[q][4][key]
+        return G
+    def two2oneCols(self, key='w'):
+        nr,nc = self._info['dim']
+        G = Network(); G._info['mode'] = 1; G._info['nNodes'] = nc
+        G._info['simple'] = True
+        G._info['network'] = 'ProC('+self._info['network']+')'
+        G._info['title'] = 'PROC('+self._info['title']+')'
+        for v in range(nc):
+            C.addNode(v+1,1); C._nodes[v+1][3] = dict(self._nodes[nr+v+1][3])
+#            del(G._nodes[v-nr][3]['mode'])
+        for t in self.nodesMode(1):
+            for p in self.outStar(t):
+                u = self.twin(t,p)-nr; pw = self._links[p][4][key]
+                for q in self.outStar(t):
+                    v = self.twin(t,q)-nr; r = (u,v)
+                    if not r in G._links: G._links[r] = [ u,v,True,None,{key:0} ]
+                    G._links[r][4][key] += pw*self._links[q][4][key]
+        return G
+    def multiply(A,B,key='w',oneMode=False):
+        nar,nac = A._info['dim']; nbr,nbc = B._info['dim']
+        if nac != nbr: raise Network.NetworkError(
+            "Noncompatible Networks {0} != {1}".format(nac,nbr))
+        if oneMode and (nar != nbc): raise Network.NetworkError(
+            "Product is not a one-mode Network {0} != {1}".format(nar,nbc))
+        C = Network(); C._info['simple'] = True
+        C._info['network'] = '('+A._info['network']+') X ('+B._info['network']+')'
+        C._info['title'] = 'PROD('+A._info['title']+', '+B._info['title']+')'
+        C._info['mode'] = 1 if oneMode else 2; C._info['dim'] = [nar,nbc]
+        C._info['nNodes'] = nar if oneMode else nar+nbc
+        for v in range(nar):
+            C.addNode(v+1,1); C._nodes[v+1][3] = dict(A._nodes[v+1][3])
+        if not oneMode:
+            for v in range(nar,nar+nbc):
+                C.addNode(v+1,2)
+                C._nodes[v+1][3] = dict(B._nodes[v+1+nbr-nar][3])
+        for t in A.nodesMode(2):
+            for p in A.inStar(t):
+                u = A.twin(t,p); Apw = A._links[p][4][key]
+                for q in B.outStar(t-nar):
+                    v = B.twin(t-nar,q)-nbr
+                    if not oneMode: v = v+nar
+                    r = (u,v)
+                    if not r in C._links: C._links[r] = \
+                       [ u, v, True, None, {key: 0} ]
+                    C._links[r][4][key] += Apw*B._links[q][4][key]
+        return C
     def TQshow(tq,cdir,TQmax,Tmin,Tmax,w,h,tit,
         fill='steelblue',xLab=70,yLab=40):
         TQ = [ list(q) for q in tq ]
