@@ -224,10 +224,9 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
 ## Algorithms
 
-   # adapted from Rodion Efremov's
-   # Breadth-first search: traditional and bidirectional in Python
-   # https://codereview.stackexchange.com/questions/111208/breadth-first-search-traditional-and-bidirectional-in-python
-   # by Vladimir Batagelj, June 12, 2020
+    # adapted from Rodion Efremov's Breadth-first search: traditional and bidirectional in Python
+    # https://codereview.stackexchange.com/questions/111208/breadth-first-search-traditional-and-bidirectional-in-python
+    # by Vladimir Batagelj, June 12, 2020
 
     def traceback_path(target, parents):    single source
 
@@ -237,17 +236,16 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
     def biBFSpair(self, source, target):  two sources BFS
 
-   # Python program to find biconnected components in a given undirected graph
-   # using algorithm by John Hopcroft and Robert Tarjan.
-   # https://www.geeksforgeeks.org/biconnected-components/
-   # Complexity : O(V+E)
-   # adapted for Nets by Vladimir Batagelj, June 21, 2020
+    # Python program to find biconnected components in a given undirected graph using algorithm by John Hopcroft and Robert Tarjan.
+    # https://www.geeksforgeeks.org/biconnected-components/
+    # Complexity : O(V+E)
+    # adapted for Nets by Vladimir Batagelj, June 21, 2020
 
-   # A recursive function that finds disconnected components using DFS traversal
-   # u - The vertex to be visited next
-   # disc[] - Stores discovery times of visited vertices
-   # low[] - Earliest visited vertex (the vertex with minimum discovery time) that can be reached from subtree rooted with current vertex
-   # st - Stack to store visited edges'''
+    # A recursive function that finds disconnected components using DFS traversal
+    # u - The vertex to be visited next
+    # disc[] - Stores discovery times of visited vertices
+    # low[] - Earliest visited vertex (the vertex with minimum discovery time) that can be reached from subtree rooted with current vertex
+    # st - Stack to store visited edges'''
     def BCCUtil(self, u, key):  utility BCC
  
     #The function to do DFS traversal. It uses recursive BCCUtil()
