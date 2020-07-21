@@ -42,6 +42,66 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
     def addArc(self,u,v,w={},rel=None,lid=None):  add new arc to the network; returns link's id
 
+    def delLink(self,e): delete link e	
+
+    def delNode(self,u): delete node u
+
+    def delLoops(self):  delete all loops in the network
+
+    def setInfo(self,key,val): self._info[key] = val  
+
+    def getInfo(self,key): return self._info[key]
+
+    def setNode(self,u,key,val):   set the node property key to value val
+
+    def setNodes(self,key,val):   set the node property key to value val for all nodes
+        
+    def getNode(self,u,key,null=None):  get the value of the node property ; if missing return the null value
+
+    def delProp(self,key):  remove node property key from the network
+
+    def indEdge(self,uv):   return id of the edge uv = (u,v)
+    
+    def indArc(self,uv):    return id of the arc uv = (u,v)
+    	
+    def setLink(self,e,key,val):   set the weight key of the link e to value val
+
+    def getLink(self,e,key,null=None):   get the value of the weight key of the link e ; if missing return the null value
+        
+    def delWeight(self,key):  link weight key from the network
+    	
+    def setLoops(self,key='tq',val=TQ.TQ.sN):  set all weights key on loops to the value val
+
+
+
+## Neighbors and stars
+
+    def neighbors(self,u): set of neighbors of the node u 
+        
+    def edgeNeighbors(self,u):  set of edge neighbors of the node u 
+        
+    def inArcNeighbors(self,u):  set of inarc neighbors of the node u 
+        
+    def outArcNeighbors(self,u): set of outarc neighbors of the node u 
+        
+    def inNeighbors(self,u):  set of in-neighbors of the node u 
+        
+    def outNeighbors(self,u):  set of out-neighbors of the node u 
+        
+    def edgeStar(self,u): list of edges in node u (as iterator)
+        
+    def inArcStar(self,u): list of incoming arcs in node u (as iterator)
+        
+    def outArcStar(self,u):  list of outgoing arcs in node u (as iterator)
+        
+    def star(self,u): list of all links in node u (as iterator)
+        
+    def inStar(self,u): list of all incoming links in node u (as iterator)
+        
+    def outStar(self,u):  list of all outgoing links in node u (as iterator)
+        
+    def __iter__(self): for v in self._nodes.keys(): yield v
+
 ## Static methods
 
 
@@ -62,92 +122,6 @@ class Network(Search,Coloring):
     INFTY = float('inf')
     
 
-    def neighbors(self,u):
-        return (set(self._nodes[u][0].keys()) |
-                set(self._nodes[u][1].keys()) |
-                set(self._nodes[u][2].keys()))
-    def edgeNeighbors(self,u):
-        return set(self._nodes[u][0].keys())
-    def inArcNeighbors(self,u):
-        return set(self._nodes[u][1].keys())
-    def outArcNeighbors(self,u):
-        return set(self._nodes[u][2].keys())
-    def inNeighbors(self,u):
-        return (set(self._nodes[u][0].keys()) |
-                set(self._nodes[u][1].keys()))
-    def outNeighbors(self,u):
-        return (set(self._nodes[u][0].keys()) |
-                set(self._nodes[u][2].keys()))
-    def edgeStar(self,u):
-        for L in self._nodes[u][0].values():
-            for edge in L: yield edge
-    def inArcStar(self,u):
-        for L in self._nodes[u][1].values():
-            for arc in L: yield arc
-    def outArcStar(self,u):
-        for L in self._nodes[u][2].values():
-            for arc in L: yield arc
-    def star(self,u):
-        return chain(self.edgeStar(u),self.inArcStar(u),self.outArcStar(u))
-    def inStar(self,u):
-        return chain(self.edgeStar(u),self.inArcStar(u))
-    def outStar(self,u):
-        return chain(self.edgeStar(u),self.outArcStar(u))
-    def __iter__(self):
-        for v in self._nodes.keys(): yield v
-    def delLink(self,e):	
-        u,v,directed,*r = self._links[e]
-        if directed:
-            self._nodes[u][2][v].remove(e)
-            if self._nodes[u][2][v]==[]: self._nodes[u][2].pop(v)
-            self._nodes[v][1][u].remove(e)
-            if self._nodes[v][1][u]==[]: self._nodes[v][1].pop(u)
-        else:
-            self._nodes[u][0][v].remove(e);
-            if self._nodes[u][0][v]==[]: self._nodes[u][0].pop(v)
-            self._nodes[v][0][u].remove(e)
-            if self._nodes[v][0][u]==[]: self._nodes[v][0].pop(u)
-        del(self._links[e])
-    def delNode(self,u):
-        for e in self.star(u): self.delLink(e)
-        del(self._nodes[u])
-    def setLoops(self,key='tq',val=TQ.TQ.sN):
-        for e in self._links:
-            if self._links[e][0]==self._links[e][1]:
-                self._links[e][4][key] = val
-    def delLoops(self):
-        L = set([ e for e in self._links if self._links[e][0]==self._links[e][1] ])
-        for e in L:
-            u = self._links[e][0]
-            ed, ia, oa, np = self._nodes[u]
-            try: del ed[u]
-            except KeyError: pass
-            try: del ia[u]
-            except KeyError: pass
-            try: del oa[u]
-            except KeyError: pass
-            self._nodes[u] = [ed, ia, oa, np]
-        for e in L: del self._links[e]
-    def setInfo(self,key,val): self._info[key] = val
-    def getInfo(self,key): return self._info[key]
-    def setNode(self,u,key,val): self._nodes[u][3][key] = val
-    def setNodes(self,key,val):
-        for u in self._nodes: self._nodes[u][3][key] = val
-    def getNode(self,u,key,null=None):
-        return self._nodes[u][3].get(key,null)
-    def delProp(self,key):
-    	for u in self._nodes:
-    	    if key in self._nodes[u][3]: del self._nodes[u][3][key]
-    def indEdge(self,uv):
-    	u, v = uv; return self._nodes[u][0][v][0]
-    def indArc(self,uv):
-    	u, v = uv; return self._nodes[u][1][v][0]
-    def setLink(self,e,key,val): self._links[e][4][key] = val
-    def getLink(self,e,key,null=None):
-        return self._links[e][4].get(key,null)
-    def delWeight(self,key):
-    	for u in self._links:
-    	    if key in self._links[u][4]: del self._links[u][4][key]
     def degree(self,u): return len(list(self.star(u)))
     def inDegree(self,u): return len(list(self.inStar(u)))
     def outDegree(self,u): return len(list(self.outNeighbors(u)))
