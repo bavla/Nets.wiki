@@ -122,164 +122,34 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
 ## Multiplication
 
-    def two2oneEq(self,noDup=True):
-# check - probably needs rewriting
-        n1 = len(list(self.nodesMode(1)))
-        n2 = len(list(self.nodesMode(2)))
-        if n1 != n2: raise Network.NetworkError(
-            "Nonsquare two-mode Network {0} != {1}".format(n1,n2))
-        G = Network()
-        G._info = copy(self._info); G._info['mode'] = 1
-        for v in self.nodesMode(1):
-            G.addNode(v); G._nodes[v][3] = dict(self._nodes[v][3])
-            del(G._nodes[v][3]['mode'])
-        for p in self._links.keys():
-            u,v,k = p
-            q = (u,v-n1,k) if (k < 0) or (u < v-n1) else (v-n1,u,k)
-            u,v,k = q; add = True
-#            print('p =',p,' q =',q)
-            if k < 0: G.addArc(u,v,-k)
-            elif not((q in G._links) and noDup): G.addEdge(u,v,k)
-            else: add = False
-            if add:
-                G._links[q] = dict(self._links[p])
-#                print('p =',p,' q =',q,self._links[p])
-        return G
-    def two2oneRows(self,key='w'):
-        nr,nc = self._info['dim']
-        G = Network(); G._info['mode'] = 1; G._info['nNodes'] = nr
-        G._info['simple'] = True
-        G._info['network'] = 'ProR('+self._info['network']+')'
-        G._info['title'] = 'PROR('+self._info['title']+')'
-        for v in self.nodesMode(1):
-            G.addNode(v,1); G._nodes[v][3] = dict(self._nodes[v][3])
-#            del(G._nodes[v][3]['mode'])
-        for t in self.nodesMode(2):
-            for p in self.inStar(t):
-                u = self.twin(t,p); pw = self._links[p][4][key]
-                for q in self.inStar(t):
-                    v = self.twin(t,q); r = (u,v)
-                    if not r in G._links: G._links[r] = [ u,v,True,None,{key:0} ]
-                    G._links[r][4][key] += pw*self._links[q][4][key]
-        return G
-    def two2oneCols(self, key='w'):
-        nr,nc = self._info['dim']
-        G = Network(); G._info['mode'] = 1; G._info['nNodes'] = nc
-        G._info['simple'] = True
-        G._info['network'] = 'ProC('+self._info['network']+')'
-        G._info['title'] = 'PROC('+self._info['title']+')'
-        for v in range(nc):
-            C.addNode(v+1,1); C._nodes[v+1][3] = dict(self._nodes[nr+v+1][3])
-#            del(G._nodes[v-nr][3]['mode'])
-        for t in self.nodesMode(1):
-            for p in self.outStar(t):
-                u = self.twin(t,p)-nr; pw = self._links[p][4][key]
-                for q in self.outStar(t):
-                    v = self.twin(t,q)-nr; r = (u,v)
-                    if not r in G._links: G._links[r] = [ u,v,True,None,{key:0} ]
-                    G._links[r][4][key] += pw*self._links[q][4][key]
-        return G
-    def multiply(A,B,key='w',oneMode=False):
-        nar,nac = A._info['dim']; nbr,nbc = B._info['dim']
-        if nac != nbr: raise Network.NetworkError(
-            "Noncompatible Networks {0} != {1}".format(nac,nbr))
-        if oneMode and (nar != nbc): raise Network.NetworkError(
-            "Product is not a one-mode Network {0} != {1}".format(nar,nbc))
-        C = Network(); C._info['simple'] = True
-        C._info['network'] = '('+A._info['network']+') X ('+B._info['network']+')'
-        C._info['title'] = 'PROD('+A._info['title']+', '+B._info['title']+')'
-        C._info['mode'] = 1 if oneMode else 2; C._info['dim'] = [nar,nbc]
-        C._info['nNodes'] = nar if oneMode else nar+nbc
-        for v in range(nar):
-            C.addNode(v+1,1); C._nodes[v+1][3] = dict(A._nodes[v+1][3])
-        if not oneMode:
-            for v in range(nar,nar+nbc):
-                C.addNode(v+1,2)
-                C._nodes[v+1][3] = dict(B._nodes[v+1+nbr-nar][3])
-        for t in A.nodesMode(2):
-            for p in A.inStar(t):
-                u = A.twin(t,p); Apw = A._links[p][4][key]
-                for q in B.outStar(t-nar):
-                    v = B.twin(t-nar,q)-nbr
-                    if not oneMode: v = v+nar
-                    r = (u,v)
-                    if not r in C._links: C._links[r] = \
-                       [ u, v, True, None, {key: 0} ]
-                    C._links[r][4][key] += Apw*B._links[q][4][key]
-        return C
-    def TQshow(tq,cdir,TQmax,Tmin,Tmax,w,h,tit,
-        fill='steelblue',xLab=70,yLab=40):
-        TQ = [ list(q) for q in tq ]
-        js = open(cdir+'/barData.js','w')
-        js.write('var barData = '+str(TQ)+';\n')
-        js.write('var TQmax = '+str(TQmax)+';\n')
-        js.write('var Tmin = '+str(Tmin)+';\n')
-        js.write('var Tmax = '+str(Tmax)+';\n')
-        js.write('var Width = '+str(w)+';\n')
-        js.write('var Height = '+str(h)+';\n')
-        js.write('var Title = "'+tit+'";\n')
-        js.write('var Rfill = "'+fill+'";\n')
-        js.write('var xLab = "'+str(xLab)+'";\n')
-        js.write('var yLab = "'+str(yLab)+'";\n')
-        js.close()
-    # https://pymotw.com/3/webbrowser/
-    # import webbrowser
-    # b = webbrowser.get('google-chrome')
-    # b = webbrowser.get('mozilla')
-        b = webbrowser.get('windows-default')
+    def two2oneEq(self,noDup=True):   
+    # check - probably needs rewriting
+
+    def two2oneRows(self,key='w'):  two-mode projection to the first set (Rows)
+
+    def two2oneCols(self, key='w'):  two-mode projection to the second set (Cols)
+
+    def multiply(A,B,key='w',oneMode=False): product of compatible two-mode networks for weight key
+
+## Network visualization
+
+    def TQshow(tq,cdir,TQmax,Tmin,Tmax,w,h,tit, fill='steelblue',xLab=70,yLab=40):  display TQ
+         b = webbrowser.get('windows-default')
     #   b.open('c:/users/batagelj/work/python/graph/chart/barChart.html')
         b.open(cdir+'/TQchart.html')
-    def getXY(self,u):
-        if not('x' in self._nodes[u][3]): self._nodes[u][3]['x'] = random()
-        if not('y' in self._nodes[u][3]): self._nodes[u][3]['y'] = random()
-        return (self._nodes[u][3]['x'],self._nodes[u][3]['y'])
-    def drawNode(self,u,rr=10,cols=('white','black')):
-        xy = Network.turtleXY(self.getXY(u))
-        t.pu(); t.setpos(xy); t.pd()
-        t.dot(rr,cols[1]); t.dot(rr-2,cols[0])
-        t.pu(); t.setpos(xy[0]+rr/1.3,xy[1]-rr/2)
-        t.pencolor('black')
-        t.write(self._nodes[u][3].get('lab',str(u)))
-    def drawLink(self,u,v,w=1,col='blue',arc=False):
-        xy1 = Network.turtleXY(self.getXY(u))
-        xy2 = Network.turtleXY(self.getXY(v))
-        t.pu(); t.setpos(xy2); t.pd()
-        t.pencolor(col); t.pensize(w); t.setpos(xy1)
-        if arc:
-            t.seth(t.towards(xy2)); d = 5+4*w; t.pu()
-            xy = ((xy1[0]+xy2[0])/2,(xy1[1]+xy2[1])/2)
-            t.setpos(xy); t.pd(); t.rt(20); t.bk(d);
-            t.pu(); t.setpos(xy); t.pd()
-            t.lt(40); t.bk(d)
-    def draw(self,W,H,bg,col='col',d=15,colors=Colors):
-        t.screensize(W,H,bg); t.title("Draw graf"); t.colormode(255)
-        t.speed(0); t.clear(); t.ht()
-        for e in self.links():
-            u,v,directed,*r = self._links[e]
-            if directed: self.drawLink(u,v,col='red',arc=True)
-            else: self.drawLink(u,v)
-        colored = col in self._nodes[u][3].keys()
-        for v in self.nodes():
-            fcol = colors[self.getNode(v,col)] if colored else 'yellow'
-            self.drawNode(v,d,(fcol,'black'))
-#       t.done()
-        t.exitonclick()
-    def onCircle(self,p=None):
-        if p == None: p = self.nodes()
-        n = len(self._nodes); a = 2*pi/n
-        for (i,v) in enumerate(p):
-            self.setNode(v,'x',0.5+0.45*sin(i*a))
-            self.setNode(v,'y',0.5+0.45*cos(i*a))
-    def ErdosRenyiGraph(n,m):
-        G = Network()
-        for v in range(n): G.addNode(v+1)
-        for i in range(m):
-            while True:
-                u = randint(1,n); v = randint(1,n)
-                edge = (u,v,1) if u < v else (v,u,1)
-                if not edge in G._links: break
-            G.addEdge(u,v)
-        return G
+
+    def getXY(self,u):  get coordinates; if missing they are randomly generated
+
+    def drawNode(self,u,rr=10,cols=('white','black')):  display node
+
+    def drawLink(self,u,v,w=1,col='blue',arc=False): display link
+
+    def draw(self,W,H,bg,col='col',d=15,colors=Colors): draw network
+
+    def onCircle(self,p=None):  coordinates on circle
+
+    def ErdosRenyiGraph(n,m):  random ER graph with n nodes and m links
+
 
 ## TQ
 
