@@ -34,23 +34,23 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
 **Net.link(e)** :  returns the description of link **e**
 
-    def Info(self):  print basic properties of the network
+**Net.Info()** :  print basic properties of the network
 
-    def addNode(self,u,mode=1):  add new node to the network (of selected mode)
+**Net.addNode(u,mode=1)** :  add the new node **u** to the network (of selected mode)
 
-    def addEdge(self,u,v,w={},rel=None,lid=None):  add new edge to the network; returns link's id
+**Net.addEdge(u,v,w={},rel=None,lid=None)** :  add the new edge to the network; returns link's **id**
 
-    def addArc(self,u,v,w={},rel=None,lid=None):  add new arc to the network; returns link's id
+**Net.addArc(u,v,w={},rel=None,lid=None)** :  add the new arc to the network; returns link's **id**
 
-    def delLink(self,e): delete link e	
+**Net.delLink(e)** : delete the link **e**	
 
-    def delNode(self,u): delete node u
+**Net.delNode(u)** : delete the node **u**
 
-    def delLoops(self):  delete all loops in the network
+**Net.delLoops()** :  delete all loops in the network
 
-    def setInfo(self,key,val): self._info[key] = val  
+**Net.setInfo(key,val)** : set info **key** to **val**  
 
-    def getInfo(self,key): return self._info[key]
+**Net.getInfo(key)** : returns the value of the info **key**
 
     def setNode(self,u,key,val):   set the node property key to value val
 
