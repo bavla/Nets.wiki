@@ -24,15 +24,15 @@ Libraries re, sys, os, json, TQ, datetime, platform
 
 **Net.nodes()** :  list of nodes (as iterator)
 
-    def nodesMode(self,mode):  list of nodes of selected mode (as iterator)
+**Net.nodesMode(mode)** :  list of nodes of selected **mode** (as iterator)
 
-    def links(self):  list of links (as iterator)
+**Net.links()** :  list of links (as iterator)
 
-    def edges(self):   list of edges (as iterator)
+**Net.edges()** :   list of edges (as iterator)
 
-    def arcs(self):   list of arcs (as iterator)
+**Net.arcs()** :   list of arcs (as iterator)
 
-    def link(self,e): return self._links[e]  description of link e
+**Net.link(e)** :  returns the description of link **e**
 
     def Info(self):  print basic properties of the network
 
