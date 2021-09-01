@@ -11,6 +11,10 @@
 **col=c("purple4","royalblue1","tomato1"),cex.axis=0.7,cex.names=0.7,xpd=FALSE,**\
 **xlab=0,ylab=NULL,cex.lab=0.8,...)**
 
+**triHist(H1,H2,H3,first,last,lab=NULL,PDF=FALSE,w=6,h=4.2,**\
+**ylim=NULL,col=c("purple4","royalblue1","tomato1"),cex.axis=0.7,**\
+**cex.names=0.7,xpd=FALSE,xlab=0,ylab=NULL,cex.lab=0.8,...)**
+
 Functions **siHist**, **biHist**, and **coHist** draw temporal quantities (TQs) in the by year time scale as histograms on the screen or to a PDF file. They are based on the function **barplot**. A temporal quantity is given in parameter **H** in the format list(author_name,array[intervals,c(f,s,v)]). Parameters **first** and **last** set the range of years first:last to be displayed.
 
   * **siHist** - displays a single instantaneous TQ if  **instant=TRUE**, otherwise it displays its cumulative version.\
@@ -19,6 +23,7 @@ Functions **siHist**, **biHist**, and **coHist** draw temporal quantities (TQs) 
 [[https://github.com/bavla/SocNet/raw/master/pics/biValente.png]]
   * **coHist** - displays a pair of overlapping TQs.\
 [[https://github.com/bavla/SocNet/raw/master/pics/coDunVal.png]]
+  * **triHist** - displays three TQs, TQ1 <= TQ2 <= TQ3.
 
 Common parameters:
 
