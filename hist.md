@@ -23,7 +23,8 @@ Functions **siHist**, **biHist**, and **coHist** draw temporal quantities (TQs) 
 [[https://github.com/bavla/SocNet/raw/master/pics/biValente.png]]
   * **coHist** - displays a pair of overlapping TQs.\
 [[https://github.com/bavla/SocNet/raw/master/pics/coDunVal.png]]
-  * **triHist** - displays three TQs, TQ1 <= TQ2 <= TQ3.
+  * **triHist** - displays three TQs, TQ1 <= TQ2 <= TQ3.\
+[[https://github.com/bavla/SocNet/raw/master/pics/Granovetter_ACiA.png]]
 
 Common parameters:
 
